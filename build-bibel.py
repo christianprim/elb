@@ -6,6 +6,10 @@ import urllib.request
 from html import unescape
 from pathlib import Path
 from pypdf import PdfReader, PdfWriter
+from PIL import ImageFont
+import pyphen
+
+HYPHENATOR = pyphen.Pyphen(lang="de_DE")
 
 BIBEL_URL = "https://leselounge.beroea.ch/wp-json/reader/get/chunks"
 BUILD_DIR = Path("build")
@@ -196,9 +200,130 @@ def convert_verse_html(raw_html: str) -> tuple[str, bool]:
     text = re.sub(r"[ \t]+(?=#footnote\[)", "", text)
     # Fehlendes Leerzeichen nach Satzzeichen direkt vor einem Großbuchstaben ergänzen
     # (z. B. "Maskil#footnote[...].Glückselig" oder "HERRN.Und")
-    text = re.sub(r"([.!?])([A-ZÄÖÜ])", r"\1 \2", text)
+    text = re.sub(r"([.!?:;])([A-ZÄÖÜ])", r"\1 \2", text)
     return text, ends_with_br
 
+def _visible_text_for_measure(token: str) -> str:
+    """Entfernt Typst-Markup für eine realistische Breitenmessung."""
+    # #footnote[...] -> Platzhalter für hochgestellte Zahl (ca. 1 Ziffer)
+    t = re.sub(r"#footnote\[[^\]]*\]", "1", token)
+    # #smallcaps[Herr] -> "Herr" (etwas breiter als normal, daher großzügig)
+    t = re.sub(r"#smallcaps\[([^\]]*)\]", lambda m: m.group(1).upper(), t)
+    # #text(size: 6pt)[...] -> Text behalten
+    t = re.sub(r"#text\([^)]*\)\[([^\]]*)\]", r"\1", t)
+    # Escapes und Versmarken
+    t = t.replace("|", "*")
+    t = re.sub(r"\\(.)", r"\1", t)
+    return t
+
+
+def _measure_pt(text: str) -> float:
+    """Gibt die geschätzte Breite in typografischen Punkten (pt) bei 8pt zurück."""
+    # Teile in normales Markup und #text(size: 6pt)[...] aufteilen
+    parts = re.split(r"(#text\(size:\s*6pt\)\[[^\]]*\])", text)
+    total = 0.0
+    for part in parts:
+        m = re.fullmatch(r"#text\(size:\s*6pt\)\[([^\]]*)\]", part)
+        if m:
+            vis = _visible_text_for_measure(m.group(1))
+            w = MEASURE_FONT.getlength(vis) / _FONT_SCALE if MEASURE_FONT else len(vis) * 3.8
+            total += w * 0.75  # 6pt / 8pt
+        else:
+            vis = _visible_text_for_measure(part)
+            total += MEASURE_FONT.getlength(vis) / _FONT_SCALE if MEASURE_FONT else len(vis) * 3.8
+    return total
+
+
+def split_first_two_lines(
+    text: str,
+    col_width_cm: float = 5.75,
+    indent_pt: float = 7.2,
+) -> tuple[str, str]:
+    """
+    Teilt den Anfangstext eines zweistelligen Kapitels exakt nach 2 Zeilen
+    an einer Wortgrenze (außerhalb von [...]), gemessen mit Pillow.
+    """
+    # Sonderfall: Wenn innerhalb der ersten Zeilen bereits ein Absatzumbruch (\n\n)
+    # kommt (z. B. 2. Mo 20,1 -> #vp() in Vers 2), genau dort sauber trennen!
+    para_break = text.find("\n\n")
+    if para_break != -1 and para_break < 120:
+        first = text[:para_break].rstrip()
+        rest = text[para_break + 2:].lstrip()
+        return first, rest
+    # 1 cm = 28.3465 pt
+    max_line_pt = (col_width_cm * 28.3465) - indent_pt
+
+    # Text in Tokens (Wörter) aufteilen, ohne [...] (z. B. #footnote[...]) zu zerreißen
+    tokens = []
+    bracket_depth = 0
+    paren_depth = 0
+    start = 0
+    for i, ch in enumerate(text):
+        if ch == "[":
+            bracket_depth += 1
+        elif ch == "]" and bracket_depth > 0:
+            bracket_depth -= 1
+        elif ch == "(":
+            paren_depth += 1
+        elif ch == ")" and paren_depth > 0:
+            paren_depth -= 1
+        elif ch == " " and bracket_depth == 0 and paren_depth == 0:
+            if i > start:
+                tokens.append(text[start:i])
+            start = i + 1
+    if start < len(text):
+        tokens.append(text[start:])
+
+    if not tokens:
+        return text, ""
+
+    space_pt = _measure_pt(" ")
+    line = 1
+    cur_width = 0.0
+    split_idx = None
+
+    hyphen_w = _measure_pt("-")
+
+    for idx, tok in enumerate(tokens):
+        w = _measure_pt(tok)
+        needed = w if cur_width == 0.0 else space_pt + w
+
+        if cur_width + needed <= max_line_pt:
+            cur_width += needed
+        else:
+            # Versuchen, das Wort sauber zu trennen (nur bei normalen Wörtern ohne Markup)
+            best_part = None
+            best_rest = None
+            if "[" not in tok and "#" not in tok and "\\" not in tok and "|" not in tok:
+                # pyphen liefert Paare von (links, rechts) von lang nach kurz
+                for left, right in HYPHENATOR.iterate(tok):
+                    part_w = _measure_pt(left) + hyphen_w
+                    part_needed = part_w if cur_width == 0.0 else space_pt + part_w
+                    if cur_width + part_needed <= max_line_pt:
+                        best_part = left
+                        best_rest = right
+                        break
+
+            if line == 1:
+                line = 2
+                if best_part is not None:
+                    cur_width = _measure_pt(best_rest)
+                else:
+                    cur_width = w
+            else:
+                if best_part is not None:
+                    first = " ".join(tokens[:idx] + [best_part + "-"]).rstrip()
+                    rest = " ".join([best_rest] + tokens[idx + 1:]).lstrip()
+                    return first, rest
+                split_idx = idx
+                break
+
+    if split_idx is None:
+        return text, ""
+
+    first = " ".join(tokens[:split_idx]).rstrip()
+    rest = " ".join(tokens[split_idx:]).lstrip()
+    return first, rest
 
 def safe_filename(name_short: str) -> str:
     return name_short.replace(" ", "").strip()
@@ -235,6 +360,43 @@ def load_colbreaks() -> dict[tuple[str, int, int], list[dict]]:
         by_verse.setdefault(key, []).append(entry)
     return by_verse
 
+def load_libertinus_font(size_pt: float = 8.0) -> ImageFont.FreeTypeFont:
+    """Lädt Libertinus Serif Regular für exakte Breitenmessungen in Typst-Punkten (pt)."""
+    # Gängige Namen/Pfade (Linux, macOS, Windows, lokaler fonts-Ordner)
+    candidates = [
+        "LibertinusSerif-Regular.otf",
+        "LibertinusSerif-Regular.ttf",
+        "/usr/share/fonts/opentype/libertinus/LibertinusSerif-Regular.otf",
+        "/usr/share/fonts/truetype/libertinus/LibertinusSerif-Regular.ttf",
+        "/usr/share/fonts/libertinus/LibertinusSerif-Regular.otf",
+        "C:/Windows/Fonts/LibertinusSerif-Regular.otf",
+        "C:/Windows/Fonts/LibertinusSerif-Regular.ttf",
+    ]
+    # Zusätzlich im aktuellen Projektverzeichnis nach *Libertinus*Regular* suchen
+    for p in Path(".").rglob("*Libertinus*Regular*"):
+        if p.suffix.lower() in (".otf", ".ttf"):
+            candidates.insert(0, str(p))
+
+    for path in candidates:
+        try:
+            # In Pillow entspricht size=pt bei 72 DPI genau 1pt
+            return ImageFont.truetype(path, size=int(round(size_pt * 10)))
+        except OSError:
+            continue
+
+    raise FileNotFoundError(
+        "Konnte 'LibertinusSerif-Regular.otf/.ttf' nicht finden. "
+        "Bitte Pfad in load_libertinus_font() direkt angeben."
+    )
+
+# Einmalig beim Start laden (10x skaliert für höhere Subpixel-Genauigkeit)
+_FONT_SCALE = 10.0
+try:
+    MEASURE_FONT = load_libertinus_font(8.0)
+except FileNotFoundError:
+    MEASURE_FONT = None
+    
+    
 def convert_json_to_typst(json_path: Path) -> None:
     """Wandelt build/bibel.json in build/at/*.typ und build/nt/*.typ um."""
     AT_DIR.mkdir(parents=True, exist_ok=True)
@@ -291,6 +453,8 @@ def convert_json_to_typst(json_path: Path) -> None:
                 # Manuelle Spaltenumbrüche aus colbreaks.json anwenden
                 prefix_colbreak = ""
                 for cb in colbreaks.get((stem, c_no, v_no), []):
+                    if cb.get("before") == "^chapter":
+                        continue
                     default_cmd = "#cb()#h(.9em)" if (is_psalm or is_single_chapter) else "#cb()"
                     cmd = cb.get("cmd", default_cmd)
                     pattern = cb["before"]
@@ -335,13 +499,31 @@ def convert_json_to_typst(json_path: Path) -> None:
 
                 prev_verse_no = v_no
                 next_is_paragraph = ends_with_br
+            
+            chap_prefix = ""
+            # Prüfen, ob vor der gesamten Überschrift (#psalm / #kap) umbrochen werden soll
+            for cb in colbreaks.get((stem, c_no, 1), []):
+                if cb.get("before") == "^chapter":
+                    cmd = cb.get("cmd", "#cb()")
+                    chap_prefix += cmd if cmd.endswith("\n") else f"{cmd}\n"
 
             chap_body = "".join(chap_parts).strip()
             if is_psalm:
-                lines.append(f"#psalm({c_no})")
+                lines.append(f"{chap_prefix}#psalm({c_no})")
                 lines.append(chap_body)
+            elif is_single_chapter:
+                lines.append(f"{chap_prefix}{chap_body}")
+            elif c_no >= 10:
+                first, rest = split_first_two_lines(chap_body)
+                if rest:
+                    para_break = chap_body.find("\n\n")
+                    is_para_split = para_break != -1 and para_break < 120
+                    opt = ", justify-last: false" if is_para_split else ""
+                    lines.append(f"{chap_prefix}#kap({c_no}, rest: [{rest}]{opt})[{first}]")
+                else:
+                    lines.append(f"{chap_prefix}#kap({c_no})[{chap_body}]")
             else:
-                lines.append(f"#kap({c_no})[{chap_body}]")
+                lines.append(f"{chap_prefix}#kap({c_no})[{chap_body}]")
             lines.append("")
 
         out_file.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")

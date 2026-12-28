@@ -77,8 +77,8 @@
   }
 }
 
-// === KAPITEL: Immer komplett im Außenrand + optionaler Einzug rechts ===
-#let kap(num, col: auto, indent: true, body) = {
+// === KAPITEL: 1-stellig im Außenrand, 2-stellig ragt 0.9em in den Text (2-Zeilen-Split, ohne wrap-it) ===
+#let kap(num, col: auto, indent: true, justify-last: true, body, rest: none) = {
   chapter-num.update(num)
   verse-num.update(1)
   parbreak()
@@ -93,32 +93,60 @@
     }
     let is-left = not is-right
 
-    let gap-to-text = 0.2cm
-    let two-lines = 22pt
+    let digits = str(num).len()
+    let is-multi = digits > 1
+    let intrude = if is-multi { 0.9em } else { 0pt }
 
-    // Einzug nur in der rechten Spalte UND wenn indent nicht auf false gesetzt wurde
-    //let first-indent = if is-right and indent { 0.9em } else { 0pt }
-    let first-indent = if indent { 0.9em } else { 0pt }
+    let gap-to-text = 0.12cm
+    let two-lines = 22pt
 
     let chap-box = box(width: 1.5cm)[
       #set align(if is-left { right } else { left })
       #text(size: two-lines, weight: "bold", top-edge: "cap-height", bottom-edge: "baseline")[#num]
     ]
 
-    block(width: 100%, inset: 0pt, above: 0.4em)[
-      #set par(justify: true, first-line-indent: (amount: first-indent, all: true))
-      #context {
-        let p = here().position()
-        [#metadata((page: here().page(), col: if is-left { 0 } else { 1 }, y: p.y, digits: str(num).len())) <chap-pos>]
+    let chap-dx = if is-left {
+      -1.5cm - gap-to-text + intrude
+    } else {
+      1.5cm + gap-to-text - intrude
+    }
+
+    [#metadata((page: here().page(), col: if is-left { 0 } else { 1 }, y: pos.y, digits: digits)) <chap-pos>]
+
+    if is-multi and rest != none {
+      block(width: 100%, inset: 0pt, above: 0.4em, below: if justify-last { 0.4em } else { 0em }, breakable: false)[
+        #place(
+          if is-left { top + left } else { top + right },
+          dx: chap-dx,
+          dy: -0.5pt,
+          chap-box
+        )
+        #pad(
+          left: if is-left { intrude } else { 0pt },
+          right: if is-right { intrude } else { 0pt },
+          bottom: 0pt,
+        )[
+          #set par(justify: true, first-line-indent: 0pt, spacing: 0em)
+          #h(0.9em)#body#if justify-last { linebreak(justify: true) }
+        ]
+      ]
+      if not justify-last {
+        [#h(0.9em)#rest]
+      } else {
+        rest
       }
-      
-      #place(
-        if is-left { top + left } else { top + right },
-        dx: if is-left { -1.5cm - gap-to-text } else { 1.5cm + gap-to-text },
-        dy: -0.5pt,
-        chap-box
-      )#h(first-indent)#body
-    ]
+    } else {
+      // Ganzes Kapitel im block → KEIN breakable: false!
+      block(width: 100%, inset: 0pt, above: 0.4em, below: 0pt)[
+        #place(
+          if is-left { top + left } else { top + right },
+          dx: chap-dx,
+          dy: -0.5pt,
+          chap-box
+        )
+        #h(0.9em)#body
+      ]
+    }
   }
 }
 
@@ -175,7 +203,7 @@
 #let cb() = {
   linebreak(justify: true)
   colbreak()
-  h(-0.9em)
+  // h(-0.9em)
 }
 
 #let sep() = {
@@ -294,7 +322,7 @@
         let extra-dx = 0cm
         for c in chaps {
           if c.col == g.col and g.y >= c.y - 6pt and g.y <= c.y + 15pt {
-            extra-dx = if c.digits > 1 { 0.85cm } else { 0.45cm }
+            extra-dx = if c.digits > 1 { 0.5cm } else { 0.45cm }
             break
           }
         }
@@ -317,7 +345,7 @@
   )
   set columns(gutter: 0.3cm)
   set text(font: "Libertinus Serif", size: 8pt, lang: "de", hyphenate: true, costs: (widow: 0%, orphan: 0%))
-  set par(justify: true, leading: 0.4em, spacing: 0.4em, first-line-indent: 0.9em)
+  set par(justify: true, leading: 0.4em, spacing: 0.4em, first-line-indent: (amount: 0.9em, all: false))
   // Standard-Fußnotenblock in den Spalten sicher ausblenden
   show footnote.entry: none
   set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
