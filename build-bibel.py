@@ -669,7 +669,7 @@ def main():
         writer.append(str(pdf_path))
         writer.add_outline_item(title=title, page_number=idx, parent=at_outline)
 
-    nt_idx = len(writer.pages) + (1 if nt_title_pages > 1 else 0)
+    nt_idx = len(writer.pages)
     nt_outline = writer.add_outline_item(title="Neues Testament", page_number=nt_idx)
     writer.append(str(nt_title_pdf))
     for title, pdf_path in nt_pdfs:
