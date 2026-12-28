@@ -1,0 +1,506 @@
+import argparse
+import json
+import re
+import subprocess
+import urllib.request
+from html import unescape
+from pathlib import Path
+from pypdf import PdfReader, PdfWriter
+
+BIBEL_URL = "https://leselounge.beroea.ch/wp-json/reader/get/chunks"
+BUILD_DIR = Path("build")
+AT_DIR = BUILD_DIR / "at"
+NT_DIR = BUILD_DIR / "nt"
+BIBEL_JSON = BUILD_DIR / "bibel.json"
+TOC_JSON = Path("toc.json")
+COLBREAKS_JSON = Path("colbreaks.json")
+
+# Reihenfolge der Dateien (wie bisher)
+AT_STEMS = [
+    "1.Mo", "2.Mo", "3.Mo", "4.Mo", "5.Mo",
+    "Jos", "Ri", "Rt", "1.Sam", "2.Sam",
+    "1.Kön", "2.Kön", "1.Chr", "2.Chr",
+    "Esra", "Neh", "Est", "Hiob", "Ps",
+    "Spr", "Pred", "Hld", "Jes", "Jer",
+    "Klgl", "Hes", "Dan", "Hos", "Joel",
+    "Amos", "Obad", "Jona", "Mich", "Nah",
+    "Hab", "Zeph", "Hag", "Sach", "Mal",
+]
+
+NT_STEMS = [
+    "Mt", "Mk", "Lk", "Joh", "Apg",
+    "Röm", "1.Kor", "2.Kor", "Gal", "Eph",
+    "Phil", "Kol", "1.Thes", "2.Thes",
+    "1.Tim", "2.Tim", "Tit", "Phlm", "Heb",
+    "Jak", "1.Pet", "2.Pet", "1.Joh", "2.Joh",
+    "3.Joh", "Jud", "Off",
+]
+
+# Deine langen Buchnamen & Abkürzungen (aus namen.json)
+BOOK_NAMES = {
+    "1.Mo": {"title": "Das erste Buch Mose", "abbr": "1. Mo"},
+    "2.Mo": {"title": "Das zweite Buch Mose", "abbr": "2. Mo"},
+    "3.Mo": {"title": "Das dritte Buch Mose", "abbr": "3. Mo"},
+    "4.Mo": {"title": "Das vierte Buch Mose", "abbr": "4. Mo"},
+    "5.Mo": {"title": "Das fünfte Buch Mose", "abbr": "5. Mo"},
+    "Jos": {"title": "Das Buch Josua", "abbr": "Jos"},
+    "Ri": {"title": "Das Buch der Richter", "abbr": "Ri"},
+    "Rt": {"title": "Das Buch Ruth", "abbr": "Rt"},
+    "1.Sam": {"title": "Das erste Buch Samuel", "abbr": "1. Sam"},
+    "2.Sam": {"title": "Das zweite Buch Samuel", "abbr": "2. Sam"},
+    "1.Kön": {"title": "Das erste Buch der Könige", "abbr": "1. Kön"},
+    "2.Kön": {"title": "Das zweite Buch der Könige", "abbr": "2. Kön"},
+    "1.Chr": {"title": "Das erste Buch der Chronika", "abbr": "1. Chr"},
+    "2.Chr": {"title": "Das zweite Buch der Chronika", "abbr": "2. Chr"},
+    "Esra": {"title": "Das Buch Esra", "abbr": "Esra"},
+    "Neh": {"title": "Nehemia", "abbr": "Neh"},
+    "Est": {"title": "Esther", "abbr": "Est"},
+    "Hiob": {"title": "Das Buch Hiob", "abbr": "Hiob"},
+    "Ps": {"title": "Die Psalmen", "abbr": "Ps"},
+    "Spr": {"title": "Die Sprüche", "abbr": "Spr"},
+    "Pred": {"title": "Der Prediger", "abbr": "Pred"},
+    "Hld": {"title": "Das Lied der Lieder / Das Hohelied", "abbr": "Hld"},
+    "Jes": {"title": "Der Prophet Jesaja", "abbr": "Jes"},
+    "Jer": {"title": "Der Prophet Jeremia", "abbr": "Jer"},
+    "Klgl": {"title": "Die Klagelieder", "abbr": "Klgl"},
+    "Hes": {"title": "Der Prophet Hesekiel", "abbr": "Hes"},
+    "Dan": {"title": "Der Prophet Daniel", "abbr": "Dan"},
+    "Hos": {"title": "Der Prophet Hosea", "abbr": "Hos"},
+    "Joel": {"title": "Der Prophet Joel", "abbr": "Joel"},
+    "Amos": {"title": "Der Prophet Amos", "abbr": "Amos"},
+    "Obad": {"title": "Der Prophet Obadja", "abbr": "Obad"},
+    "Jona": {"title": "Der Prophet Jona", "abbr": "Jona"},
+    "Mich": {"title": "Der Prophet Micha", "abbr": "Mich"},
+    "Nah": {"title": "Der Prophet Nahum", "abbr": "Nah"},
+    "Hab": {"title": "Der Prophet Habakuk", "abbr": "Hab"},
+    "Zeph": {"title": "Der Prophet Zephanja", "abbr": "Zeph"},
+    "Hag": {"title": "Der Prophet Haggai", "abbr": "Hag"},
+    "Sach": {"title": "Der Prophet Sacharja", "abbr": "Sach"},
+    "Mal": {"title": "Der Prophet Maleachi", "abbr": "Mal"},
+    "Mt": {"title": "Das Evangelium nach Matthäus", "abbr": "Mt"},
+    "Mk": {"title": "Das Evangelium nach Markus", "abbr": "Mk"},
+    "Lk": {"title": "Das Evangelium nach Lukas", "abbr": "Lk"},
+    "Joh": {"title": "Das Evangelium nach Johannes", "abbr": "Joh"},
+    "Apg": {"title": "Die Apostelgeschichte", "abbr": "Apg"},
+    "Röm": {"title": "Der Brief an die Römer", "abbr": "Röm"},
+    "1.Kor": {"title": "Der erste Brief an die Korinther", "abbr": "1. Kor"},
+    "2.Kor": {"title": "Der zweite Brief an die Korinther", "abbr": "2. Kor"},
+    "Gal": {"title": "Der Brief an die Galater", "abbr": "Gal"},
+    "Eph": {"title": "Der Brief an die Epheser", "abbr": "Eph"},
+    "Phil": {"title": "Der Brief an die Philipper", "abbr": "Phil"},
+    "Kol": {"title": "Der Brief an die Kolosser", "abbr": "Kol"},
+    "1.Thes": {"title": "Der erste Brief an die Thessalonicher", "abbr": "1. Thes"},
+    "2.Thes": {"title": "Der zweite Brief an die Thessalonicher", "abbr": "2. Thes"},
+    "1.Tim": {"title": "Der erste Brief an Timotheus", "abbr": "1. Tim"},
+    "2.Tim": {"title": "Der zweite Brief an Timotheus", "abbr": "2. Tim"},
+    "Tit": {"title": "Der Brief an Titus", "abbr": "Tit"},
+    "Phlm": {"title": "Der Brief an Philemon", "abbr": "Phlm"},
+    "Heb": {"title": "Der Brief an die Hebräer", "abbr": "Heb"},
+    "Jak": {"title": "Der Brief des Jakobus", "abbr": "Jak"},
+    "1.Pet": {"title": "Der erste Brief des Petrus", "abbr": "1. Pet"},
+    "2.Pet": {"title": "Der zweite Brief des Petrus", "abbr": "2. Pet"},
+    "1.Joh": {"title": "Der erste Brief des Johannes", "abbr": "1. Joh"},
+    "2.Joh": {"title": "Der zweite Brief des Johannes", "abbr": "2. Joh"},
+    "3.Joh": {"title": "Der dritte Brief des Johannes", "abbr": "3. Joh"},
+    "Jud": {"title": "Der Brief des Judas", "abbr": "Jud"},
+    "Off": {"title": "Die Offenbarung", "abbr": "Off"},
+}
+
+SINGLE_CHAPTER_BOOKS = {"Obad", "Phlm", "2.Joh", "3.Joh", "Jud"}
+
+# Regex aus json2typst.py
+FOOTNOTE_RE = re.compile(
+    r"<dl>\s*<dt>.*?</dt>\s*<dd>(.*?)</dd>\s*</dl>",
+    re.DOTALL | re.IGNORECASE,
+)
+BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+SMALLCAPS_TAG_RE = re.compile(
+    r'<(?:smallcaps|span\s+class=["\']small-caps["\'])>(.*?)</(?:smallcaps|span)>',
+    re.DOTALL | re.IGNORECASE,
+)
+SMALL_TAG_RE = re.compile(
+    r"<small>(.*?)</small>",
+    re.DOTALL | re.IGNORECASE,
+)
+HERR_RE = re.compile(r"\bHERR\b")
+
+BOOK_RE = re.compile(r'#book\(\s*"([^"]+)"(?P<rest>[^)]*)\)', re.DOTALL)
+ABBR_RE = re.compile(r'abbr\s*:\s*"([^"]+)"')
+
+
+def escape_typst(text: str) -> str:
+    """Maskiert Zeichen, die in Typst eine Sonderbedeutung haben (inkl. |)."""
+    for ch in ("\\", "#", "$", "@", "<", ">", "*", "_", "|"):
+        text = text.replace(ch, f"\\{ch}")
+    return text
+
+
+def apply_smallcaps_and_escape(text: str) -> str:
+    """Wandelt small-caps, <small> und HERR in Typst-Markup um und maskiert den Rest."""
+    tokens = []
+
+    def stash(typst_expr: str) -> str:
+        idx = len(tokens)
+        tokens.append(typst_expr)
+        return f"\x00SC{idx}\x00"
+
+    def replace_sc_tag(match):
+        raw_inner = re.sub(r"<[^>]+>", "", match.group(1))
+        # Führende/abschließende Leerzeichen außerhalb von #smallcaps[...] behalten
+        lead = " " if raw_inner.startswith(" ") else ""
+        trail = " " if raw_inner.endswith(" ") else ""
+        inner = raw_inner.strip()
+        return f"{lead}{stash(f'#smallcaps[{escape_typst(inner)}]')}{trail}"
+
+    text = SMALLCAPS_TAG_RE.sub(replace_sc_tag, text)
+
+    def replace_small_tag(match):
+        inner = re.sub(r"<[^>]+>", "", match.group(1))
+        return stash(f"#text(size: 6pt)[{escape_typst(inner)}]")
+
+    text = SMALL_TAG_RE.sub(replace_small_tag, text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = escape_typst(text)
+    text = HERR_RE.sub(lambda _: stash("#smallcaps[Herr]"), text)
+
+    for idx, expr in enumerate(tokens):
+        text = text.replace(f"\x00SC{idx}\x00", expr)
+
+    return text
+
+
+def convert_verse_html(raw_html: str) -> tuple[str, bool]:
+    """Wandelt den HTML-Verstext in Typst-Markup um. Gibt (typst_text, ends_with_br) zurück."""
+    text = unescape(raw_html)
+    ends_with_br = bool(BR_RE.search(text))
+    text = BR_RE.sub("", text)
+
+    footnotes = []
+
+    def replace_fn(match):
+        fn_raw = match.group(1).strip()
+        fn_typst = apply_smallcaps_and_escape(fn_raw)
+        # Verhindert, dass "[1. Mose" oder "[2. Kor." als Aufzählung geparst wird
+        fn_typst = re.sub(r"^(\d+)\.(?=\s)", r"\1\.", fn_typst)
+        idx = len(footnotes)
+        footnotes.append(f"#footnote[{fn_typst}]")
+        return f"\x00FN{idx}\x00"
+
+    text = FOOTNOTE_RE.sub(replace_fn, text)
+    text = apply_smallcaps_and_escape(text).strip()
+
+    for idx, fn in enumerate(footnotes):
+        text = text.replace(f"\x00FN{idx}\x00", fn)
+
+    # Sicherstellen, dass kein Leerzeichen vor #footnote[ steht
+    text = re.sub(r"[ \t]+(?=#footnote\[)", "", text)
+    # Fehlendes Leerzeichen nach Satzzeichen direkt vor einem Großbuchstaben ergänzen
+    # (z. B. "Maskil#footnote[...].Glückselig" oder "HERRN.Und")
+    text = re.sub(r"([.!?])([A-ZÄÖÜ])", r"\1 \2", text)
+    return text, ends_with_br
+
+
+def safe_filename(name_short: str) -> str:
+    return name_short.replace(" ", "").strip()
+
+
+def download_bibel_json(force: bool = False) -> Path:
+    """Lädt bibel.json nach build/bibel.json herunter, falls nicht vorhanden."""
+    BUILD_DIR.mkdir(exist_ok=True)
+    if BIBEL_JSON.exists() and not force:
+        print(f"Nutze vorhandene {BIBEL_JSON}")
+        return BIBEL_JSON
+
+    print(f"Lade {BIBEL_URL} nach {BIBEL_JSON}...")
+    try:
+        req = urllib.request.Request(
+            BIBEL_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            BIBEL_JSON.write_bytes(resp.read())
+    except Exception:
+        subprocess.run(["curl", "-fsSL", BIBEL_URL, "-o",
+                       str(BIBEL_JSON)], check=True)
+    return BIBEL_JSON
+
+def load_colbreaks() -> dict[tuple[str, int, int], list[dict]]:
+    """Lädt manuelle Spaltenumbrüche aus colbreaks.json."""
+    if not COLBREAKS_JSON.exists():
+        return {}
+    entries = json.loads(COLBREAKS_JSON.read_text(encoding="utf-8"))
+    by_verse: dict[tuple[str, int, int], list[dict]] = {}
+    for entry in entries:
+        if not entry.get("before"):
+            continue
+        key = (entry["book"], int(entry["chapter"]), int(entry["verse"]))
+        by_verse.setdefault(key, []).append(entry)
+    return by_verse
+
+def convert_json_to_typst(json_path: Path) -> None:
+    """Wandelt build/bibel.json in build/at/*.typ und build/nt/*.typ um."""
+    AT_DIR.mkdir(parents=True, exist_ok=True)
+    NT_DIR.mkdir(parents=True, exist_ok=True)
+
+    colbreaks = load_colbreaks()
+    
+    data = json.loads(json_path.read_text(encoding="utf-8"))
+    data.sort(key=lambda x: (int(x["book_no"]), int(
+        x["chapter_no"]), int(x["verse_no"])))
+
+    books: dict[int, list[dict]] = {}
+    for item in data:
+        b_no = int(item["book_no"])
+        books.setdefault(b_no, []).append(item)
+
+    print("Erzeuge Typst-Dateien in build/at/ und build/nt/...")
+    for b_no, items in books.items():
+        first = items[0]
+        raw_short = first["name_short"]
+        header_title = first["name_long"]
+        stem = safe_filename(raw_short)
+        meta = BOOK_NAMES.get(stem, {"title": header_title, "abbr": raw_short})
+        title = meta["title"]
+        abbr = meta["abbr"]
+
+        out_dir = AT_DIR if b_no < 40 else NT_DIR
+        out_file = out_dir / f"{stem}.typ"
+
+        chapters: dict[int, list[dict]] = {}
+        for item in items:
+            c_no = int(item["chapter_no"])
+            chapters.setdefault(c_no, []).append(item)
+
+        is_psalm = stem == "Ps"
+        is_single_chapter = stem in SINGLE_CHAPTER_BOOKS
+
+        lines = [
+            '#import "../../elberfelder.typ": book, kap, psalm, verse, vp, sep, cb',
+            "",
+            f'#book("{title}", header-title: "{header_title}", abbr: "{abbr}")',
+            "",
+        ]
+
+        for c_no, chap_items in chapters.items():
+            chap_parts = []
+            prev_verse_no = 0
+            next_is_paragraph = False
+
+            for idx, item in enumerate(chap_items):
+                v_no = int(item["verse_no"])
+                text, ends_with_br = convert_verse_html(item["text"])
+
+                # Manuelle Spaltenumbrüche aus colbreaks.json anwenden
+                prefix_colbreak = ""
+                for cb in colbreaks.get((stem, c_no, v_no), []):
+                    default_cmd = "#cb()#h(.9em)" if (is_psalm or is_single_chapter) else "#cb()"
+                    cmd = cb.get("cmd", default_cmd)
+                    pattern = cb["before"]
+
+                    if pattern == "^":
+                        # Vor dem gesamten Vers (also VOR #vp() / Versnummer) umbrechen
+                        prefix_colbreak += cmd if cmd.endswith("\n") else f"{cmd}\n"
+                        continue
+
+                    new_text, count = re.subn(
+                        f"({pattern})",
+                        f"{cmd}\\1",
+                        text,
+                        count=1,
+                    )
+                    if count == 0:
+                        print(f"  [WARNUNG] colbreak-Muster nicht gefunden in {stem} {c_no},{v_no}: {pattern!r}")
+                    text = new_text
+
+                if idx == 0:
+                    # Erster Vers: bei Psalmen und ein-kapiteligen Büchern explizit #vp(num: ...)
+                    if is_psalm or is_single_chapter or v_no != 1:
+                        chap_parts.append(f"{prefix_colbreak}#vp(num: {v_no}) {text}")
+                    else:
+                        chap_parts.append(f"{prefix_colbreak}{text}")
+                else:
+                    is_gap = v_no != prev_verse_no + 1
+                    is_ps119_stanza = is_psalm and c_no == 119 and (
+                        v_no - 1) % 8 == 0
+
+                    if is_ps119_stanza:
+                        # Psalm 119: nach jeweils 8 Versen -> #sep() + #vp()
+                        chap_parts.append(
+                            f"\n\n#sep()\n{prefix_colbreak}#vp(num: {v_no}) {text}")
+                    elif next_is_paragraph or is_gap:
+                        if is_gap:
+                            chap_parts.append(f"\n\n{prefix_colbreak}#vp(num: {v_no}) {text}")
+                        else:
+                            chap_parts.append(f"\n\n{prefix_colbreak}#vp() {text}")
+                    else:
+                        chap_parts.append(f" {prefix_colbreak}|{text.lstrip()}")
+
+                prev_verse_no = v_no
+                next_is_paragraph = ends_with_br
+
+            chap_body = "".join(chap_parts).strip()
+            if is_psalm:
+                lines.append(f"#psalm({c_no})")
+                lines.append(chap_body)
+            else:
+                lines.append(f"#kap({c_no})[{chap_body}]")
+            lines.append("")
+
+        out_file.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+
+
+def parse_book_meta(typ_path: Path) -> tuple[str, str | None]:
+    content = typ_path.read_text(encoding="utf-8")
+    m = BOOK_RE.search(content)
+    if not m:
+        raise ValueError(f"Kein #book(...) in {typ_path} gefunden!")
+    title = m.group(1)
+    abbr_match = ABBR_RE.search(m.group("rest"))
+    abbr = abbr_match.group(1) if abbr_match else None
+    return title, abbr
+
+
+def compile_typ(typ_path: str, out_pdf: Path, start_page: int | None = None) -> int:
+    cmd = ["typst", "compile"]
+    if start_page is not None:
+        cmd += ["--input", f"start_page={start_page}"]
+    cmd += [typ_path, str(out_pdf)]
+    subprocess.run(cmd, check=True)
+    return len(PdfReader(out_pdf).pages)
+
+
+def compile_book(typ_path: Path, out_pdf: Path, start_page: int, title: str) -> int:
+    wrapper_path = BUILD_DIR / "_render.typ"
+    rel_from_build = typ_path.relative_to(BUILD_DIR).as_posix()
+    wrapper_content = (
+        '#import "../elberfelder.typ": elberfelder\n'
+        '#show: elberfelder\n'
+        f'#include "{rel_from_build}"\n'
+    )
+    wrapper_path.write_text(wrapper_content, encoding="utf-8")
+
+    cmd = [
+        "typst", "compile",
+        "--root", ".",
+        "--input", f"start_page={start_page}",
+        "--input", f"book_title={title}",
+        str(wrapper_path), str(out_pdf),
+    ]
+    subprocess.run(cmd, check=True)
+    return len(PdfReader(out_pdf).pages)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Vollautomatischer Build der Elberfelder Bibel.")
+    parser.add_argument("book", nargs="?",
+                        help="Optional: Einzelnes Buch (z. B. 1.Mo oder Ps)")
+    parser.add_argument("--start-page", type=int, default=1,
+                        help="Startseite für den Einzel-Build")
+    parser.add_argument("--force-download", action="store_true",
+                        help="bibel.json neu herunterladen")
+    parser.add_argument("--skip-convert", action="store_true",
+                        help="Bestehende build/at & build/nt nutzen")
+    args = parser.parse_args()
+
+    json_path = download_bibel_json(force=args.force_download)
+    if not args.skip_convert:
+        convert_json_to_typst(json_path)
+
+    at_paths = [AT_DIR / f"{s}.typ" for s in AT_STEMS]
+    nt_paths = [NT_DIR / f"{s}.typ" for s in NT_STEMS]
+
+    # --- Einzelnes Buch kompilieren ---
+    if args.book:
+        all_paths = at_paths + nt_paths
+        target = next(
+            (p for p in all_paths if p.stem == args.book or p.name ==
+             args.book or str(p) == args.book),
+            None,
+        )
+        if not target or not target.exists():
+            raise FileNotFoundError(f"Buch '{args.book}' nicht gefunden!")
+        title, _ = parse_book_meta(target)
+        out_pdf = BUILD_DIR / f"{target.stem}.pdf"
+        print(f"Kompiliere Einzelbuch: {
+              title} ({target}) ab Seite {args.start_page}...")
+        n_pages = compile_book(
+            target, out_pdf, start_page=args.start_page, title=title)
+        print(f"Fertig! {out_pdf} ({n_pages} Seiten)")
+        return
+
+    # --- Komplette Bibel kompilieren ---
+    toc_entries = []
+
+    print("Kompiliere vorwort.typ...")
+    vorwort_pdf = BUILD_DIR / "vorwort.pdf"
+    compile_typ("vorwort.typ", vorwort_pdf)
+
+    print("Kompiliere at.typ...")
+    at_title_pdf = BUILD_DIR / "at.pdf"
+    compile_typ("at.typ", at_title_pdf)
+
+    current_page = 1
+    at_pdfs = []
+    for path in at_paths:
+        title, abbr = parse_book_meta(path)
+        out_pdf = BUILD_DIR / f"at_{path.stem}.pdf"
+        print(f"  [AT] {title} ab Seite {current_page}...")
+        n_pages = compile_book(
+            path, out_pdf, start_page=current_page, title=title)
+        toc_entries.append({"level": 2, "testament": "AT",
+                           "title": title, "abbr": abbr, "page": current_page})
+        at_pdfs.append((title, out_pdf))
+        current_page += n_pages
+
+    print(f"Kompiliere nt.typ ab Seite {current_page}...")
+    nt_title_pdf = BUILD_DIR / "nt.pdf"
+    nt_title_pages = compile_typ(
+        "nt.typ", nt_title_pdf, start_page=current_page)
+    current_page += nt_title_pages
+
+    nt_pdfs = []
+    for path in nt_paths:
+        title, abbr = parse_book_meta(path)
+        out_pdf = BUILD_DIR / f"nt_{path.stem}.pdf"
+        print(f"  [NT] {title} ab Seite {current_page}...")
+        n_pages = compile_book(
+            path, out_pdf, start_page=current_page, title=title)
+        toc_entries.append({"level": 2, "testament": "NT",
+                           "title": title, "abbr": abbr, "page": current_page})
+        nt_pdfs.append((title, out_pdf))
+        current_page += n_pages
+
+    TOC_JSON.write_text(json.dumps(
+        toc_entries, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("Kompiliere toc.typ...")
+    toc_pdf = BUILD_DIR / "toc.pdf"
+    compile_typ("toc.typ", toc_pdf)
+
+    print("Füge PDFs zusammen...")
+    writer = PdfWriter()
+    writer.append(str(vorwort_pdf))
+    writer.append(str(toc_pdf))
+
+    at_outline = writer.add_outline_item(title="Altes Testament", page_number=len(writer.pages))
+    writer.append(str(at_title_pdf))
+    for title, pdf_path in at_pdfs:
+        idx = len(writer.pages)
+        writer.append(str(pdf_path))
+        writer.add_outline_item(title=title, page_number=idx, parent=at_outline)
+
+    nt_idx = len(writer.pages) + (1 if nt_title_pages > 1 else 0)
+    nt_outline = writer.add_outline_item(title="Neues Testament", page_number=nt_idx)
+    writer.append(str(nt_title_pdf))
+    for title, pdf_path in nt_pdfs:
+        idx = len(writer.pages)
+        writer.append(str(pdf_path))
+        writer.add_outline_item(title=title, page_number=idx, parent=nt_outline)
+    out_all = "bibel_komplett.pdf"
+    with open(out_all, "wb") as f:
+        writer.write(f)
+
+    print(f"Fertig! {out_all} hat insgesamt {len(writer.pages)
+                                             } Seiten (letzte Bibel-Seite: {current_page - 1}).")
+
+
+if __name__ == "__main__":
+    main()

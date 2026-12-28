@@ -1,0 +1,11 @@
+# Build-Ausgaben und generierte Dateien
+build/
+*.pdf
+toc.json
+bibel.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
