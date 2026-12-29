@@ -42,3 +42,4 @@
 
 #toc-section("Altes Testament", entries.filter(x => x.testament == "AT"))
 #toc-section("Neues Testament", entries.filter(x => x.testament == "NT"))
+#toc-section("Anhang", entries.filter(x => x.testament == "ANHANG" and x.level == 2))

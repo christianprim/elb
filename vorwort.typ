@@ -16,14 +16,23 @@
     ]
     #pagebreak(to: "even")
     #v(1fr)
+    #let widmung = sys.inputs.at("widmung", default: "")
+    #if widmung != "" [
+      #text(
+        font: "Great Vibes",
+        size: 16pt,
+        fill: rgb("#1a4b8c"),
+      )[#widmung.replace("\\n", "\n").split("\n").join(linebreak())]
+    ]
+    #v(1fr)
     #text(size: 8pt)[
-      6\. Auflage 2021 \
+      Text: Online Bibel der Beröa Leselounge \
       © 2003 Christliche Schriftenverbreitung, Hückeswagen, Deutschland \
       #v(1em)
-      Satz: Christian Prim; T07 \
+      Satz: automatisierter Satz mit Typst \
       Gesamtherstellung: Christian Prim
       #v(1em)
-      Nach der Onlinebibel des Beröa-Verlages, Zürich 
+      Nur für den persönlichen Gebrauch 
     ]
     #pagebreak(to: "odd")
   ]
@@ -39,7 +48,7 @@
     ]
   ]
   
-  #set text(font: "Libertinus Serif", size: 8pt)
+  #set text(font: "Libertinus Serif", size: 8pt, number-type: "old-style")
   #set par(leading: 0.4em, spacing: 0.8em, justify: true)
 
   Die hier verwendete Bibelausgabe geht zurück auf die so genannte „Elberfelder Übersetzung“, die erstmals in den Jahren 1855 bis 1871 erschien und mit dem Ziel erstellt wurde, unter Berücksichtigung der damals vorhandenen wissenschaftlichen Ausgaben des hebräischen und griechischen Grundtextes eine möglichst wortgetreue Übersetzung des Grundtextes zu bieten.
@@ -71,7 +80,9 @@
   
   Vom Neuen Testament sind heute ungefähr 5300 Handschriften in griechischer Sprache bekannt. Zur Zeit der Entstehung der „Elberfelder Übersetzung“ waren es vielleicht 1000, während die erste gedruckte Textausgabe des griechischen Neuen Testaments von Erasmus von Rotterdam (1516) auf nur sechs relativ jungen Handschriften beruhte. Der in der Folgezeit kaum veränderte Text von Erasmus, der den Übersetzungen der Reformationszeit (in Deutschland 1522 Martin Luther, in England 1611 der King James Version oder Authorised Version) als Vorlage gedient hat, wurde im Jahr 1633 von dem Buchdrucker Elzevir erstmals Textus Receptus (lat. für „angenommener“ oder „anerkannter Text“) genannt. Die Mehrzahl aller heute bekannten griechischen Handschriften des Neuen Testaments entspricht diesem Text. Diese früher als „Koine“ oder „Reichstext“ bezeichnete Textform wird nach ihrer Herkunft auch „Byzantinischer Text“ oder wegen der Menge der Handschriften „Mehrheitstext“ genannt. Wahrscheinlich handelt es sich um eine Textform, die seit dem 4. Jahrhundert im Osten des Römischen Reichs (Byzanz/Konstantinopel) in fortschreitendem Maß durch „korrigierende“ Eingriffe verändert worden ist.
   
-  Die meisten der heute bekannten ca. 5300 griechischen Handschriften des Neuen Testaments sind in den letzten 200 Jahren entdeckt und ausgewertet worden, die ältesten davon, insbesondere die Papyri, erst in der ersten Hälfte des 20. Jahrhunderts. Gerade die ältesten Manuskripte enthalten an manchen Stellen einen anderen Wortlaut als der Textus Receptus, und die Textforschung bemüht sich, zu ermitteln, welches die ursprüngliche Lesart ist. Das Ergebnis dieser Arbeit sind die wissenschaftlichen Textausgaben des griechischen Neuen Testaments, deren bekannteste die von Nestle-Aland ist. Unterschiede gibt es nur bei einem kleinen Bruchteil des gesamten Textes des Neuen Testaments. Viele davon sind Abweichungen in Rechtschreibung oder Grammatik, die in einer Übersetzung gar nicht ausgedrückt werden können. In den anderen Fällen sind die Bearbeiter dieser Bibelausgabe nicht immer dem Text von Nestle-Aland gefolgt, wo dieser vom Textus Receptus abweicht. Alle Stellen, die nicht mit Nestle-Aland übereinstimmen, sondern dem Textus Receptus folgen, sind entweder durch Winkel ⌜ ⌝ im Text gekennzeichnet oder durch Fußnoten vermerkt. Ausnahmen davon sind nur die ungekennzeichneten Abschnitte Markus 16,9-20; Lukas 22,43.44; 23,34 und Johannes 7,53-8,11, die nach Auffassung der Herausgeber von Nestle-Aland angeblich „mit Sicherheit nicht zum ursprünglichen Textbestand gehört“ haben sollen.
+  Die meisten der heute bekannten ca. 5300 griechischen Handschriften des Neuen Testaments sind in den letzten 200 Jahren entdeckt und ausgewertet worden, die ältesten davon, insbesondere die Papyri, erst in der ersten Hälfte des 20. Jahrhunderts. Gerade die ältesten Manuskripte enthalten an manchen Stellen einen anderen Wortlaut als der Textus Receptus, und die Textforschung bemüht sich, zu ermitteln, welches die ursprüngliche Lesart ist. Das Ergebnis dieser Arbeit sind die wissenschaftlichen Textausgaben des griechischen Neuen Testaments, deren bekannteste die von Nestle-Aland ist. Unterschiede gibt es nur bei einem kleinen Bruchteil des gesamten Textes des Neuen Testaments. Viele davon sind Abweichungen in Rechtschreibung oder Grammatik, die in einer Übersetzung gar nicht ausgedrückt werden können. In den anderen Fällen sind die Bearbeiter dieser Bibelausgabe nicht immer dem Text von Nestle-Aland gefolgt, wo dieser vom Textus Receptus abweicht. Alle Stellen, die nicht mit Nestle-Aland übereinstimmen, sondern dem Textus Receptus folgen, sind 
+  //entweder durch Winkel ⌜ ⌝ im Text gekennzeichnet oder
+  durch Fußnoten vermerkt. Ausnahmen davon sind nur die ungekennzeichneten Abschnitte Markus 16,9-20; Lukas 22,43.44; 23,34 und Johannes 7,53-8,11, die nach Auffassung der Herausgeber von Nestle-Aland angeblich „mit Sicherheit nicht zum ursprünglichen Textbestand gehört“ haben sollen.
   
   Die Ergebnisse der Textforschung bestätigen beim Neuen wie beim Alten Testament durchweg in bewunderungswürdiger Weise die bewahrende Hand Gottes in der schriftlichen Überlieferung Seines heiligen Wortes. Wir besitzen heute eine genauere Kenntnis des Bibeltextes als je zuvor. 
   Der Artikel (Geschlechtswort) wird im neutestamentlichen Griechisch oft anders verwendet als im Deutschen und hat häufig einen stark hinweisenden Charakter. In der Übersetzung sind wir dem Gebrauch des Artikels im Griechischen im Allgemeinen gefolgt, auch wenn dies im Deutschen ungewöhnlich ist, besonders in Verbindung mit dem Namen Christus: der Christus, des Christus usw. Vor Eigennamen ist der Artikel jedoch entsprechend dem deutschen Gebrauch meistens fortgelassen worden. 
@@ -160,42 +171,4 @@
     [Wahrsch.], [Wahrscheinlich.], 
     [Zugl.], [Zugleich.]
   )
-  
-  // #pagebreak()
-  // // Titel exakt wie die Buchüberschriften
-  // #align(center)[
-  //   #block(below: 1.5em, above: 0.5em)[
-  //     #text(font: "Libertinus Serif", size: 16pt, weight: "bold")[Inhalt]
-  //   ]
-  // ]
-
-  // #show outline.entry.where(level: 1): it => {
-  //   v(1em, weak: true)
-  //   strong[#it.body()]
-  //   v(0.3em)
-  // }
-
-  // #show outline.entry.where(level: 2): it => context {
-  //   let abbrs = book-abbrs.final()
-  //   let raw-title = it.element.body.text
-  //   let abbr = abbrs.at(raw-title, default: none)
-  //   let display-title = if abbr != none {
-  //     [#it.body() (#abbr)]
-  //   } else {
-  //     it.body()
-  //   }
-
-  //   link(
-  //     it.element.location(),
-  //     grid(
-  //       columns: (auto, 1fr, auto),
-  //       gutter: 0.3em,
-  //       display-title,
-  //       box(width: 1fr, repeat[ . ]),
-  //       it.page()
-  //     )
-  //   )
-  // }
-
-  // #outline(title: none, depth: 2)
 ]

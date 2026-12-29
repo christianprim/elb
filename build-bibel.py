@@ -232,8 +232,7 @@ def _measure_pt(text: str) -> float:
             vis = _visible_text_for_measure(part)
             total += MEASURE_FONT.getlength(vis) / _FONT_SCALE if MEASURE_FONT else len(vis) * 3.8
     return total
-
-
+    
 def split_first_two_lines(
     text: str,
     col_width_cm: float = 5.75,
@@ -540,10 +539,17 @@ def parse_book_meta(typ_path: Path) -> tuple[str, str | None]:
     return title, abbr
 
 
-def compile_typ(typ_path: str, out_pdf: Path, start_page: int | None = None) -> int:
+def compile_typ(
+    typ_path: str,
+    out_pdf: Path,
+    start_page: int | None = None,
+    widmung: str = "",
+) -> int:
     cmd = ["typst", "compile"]
     if start_page is not None:
         cmd += ["--input", f"start_page={start_page}"]
+    if widmung:
+        cmd += ["--input", f"widmung={widmung}"]
     cmd += [typ_path, str(out_pdf)]
     subprocess.run(cmd, check=True)
     return len(PdfReader(out_pdf).pages)
@@ -581,6 +587,8 @@ def main():
                         help="bibel.json neu herunterladen")
     parser.add_argument("--skip-convert", action="store_true",
                         help="Bestehende build/at & build/nt nutzen")
+    parser.add_argument("--widmung", type=str, default="",
+                        help="Optionaler Text für eine personalisierte Widmung auf Seite 2 des Vorworts")
     args = parser.parse_args()
 
     json_path = download_bibel_json(force=args.force_download)
@@ -614,7 +622,7 @@ def main():
 
     print("Kompiliere vorwort.typ...")
     vorwort_pdf = BUILD_DIR / "vorwort.pdf"
-    compile_typ("vorwort.typ", vorwort_pdf)
+    compile_typ("vorwort.typ", vorwort_pdf, widmung=args.widmung)
 
     print("Kompiliere at.typ...")
     at_title_pdf = BUILD_DIR / "at.pdf"
@@ -650,7 +658,44 @@ def main():
                            "title": title, "abbr": abbr, "page": current_page})
         nt_pdfs.append((title, out_pdf))
         current_page += n_pages
+# --- Anhang kompilieren & Überschriften samt Seitenzahl auslesen ---
+    print(f"Kompiliere anhang.typ ab Seite {current_page}...")
+    anhang_pdf = BUILD_DIR / "anhang.pdf"
+    anhang_pages = compile_typ("anhang.typ", anhang_pdf, start_page=current_page)
 
+    # Überschriften-Positionen per typst query ermitteln
+    query_cmd = [
+        "typst", "query",
+        "--input", f"start_page={current_page}",
+        "anhang.typ", "<anhang-entry>",
+    ]
+    res = subprocess.run(query_cmd, capture_output=True, text=True, check=True)
+    anhang_headings = json.loads(res.stdout)
+
+    toc_entries.append({
+        "level": 1,
+        "testament": "ANHANG",
+        "title": "Anhang",
+        "abbr": None,
+        "page": current_page,
+    })
+
+    anhang_bookmarks = []
+    for h in anhang_headings:
+        title = h["value"]["title"]
+        rel_page = int(h["value"]["page"])
+        printed_page = current_page + rel_page - 1
+        toc_entries.append({
+            "level": 2,
+            "testament": "ANHANG",
+            "title": title,
+            "abbr": None,
+            "page": printed_page,
+        })
+        anhang_bookmarks.append((title, rel_page - 1))
+
+    current_page += anhang_pages
+    
     TOC_JSON.write_text(json.dumps(
         toc_entries, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Kompiliere toc.typ...")
@@ -676,6 +721,13 @@ def main():
         idx = len(writer.pages)
         writer.append(str(pdf_path))
         writer.add_outline_item(title=title, page_number=idx, parent=nt_outline)
+        
+    anhang_start_idx = len(writer.pages)
+    anhang_outline = writer.add_outline_item(title="Anhang", page_number=anhang_start_idx)
+    writer.append(str(anhang_pdf))
+    for title, rel_idx in anhang_bookmarks:
+        writer.add_outline_item(title=title, page_number=anhang_start_idx + rel_idx, parent=anhang_outline)
+        
     out_all = "bibel_komplett.pdf"
     with open(out_all, "wb") as f:
         writer.write(f)
