@@ -26,13 +26,13 @@
     ]
     #v(1fr)
     #text(size: 8pt)[
-      Text: Online Bibel der Beröa Leselounge \
+      Text: Online-Bibel der Beröa-Leselounge \
       © 2003 Christliche Schriftenverbreitung, Hückeswagen, Deutschland \
       #v(1em)
-      Satz: automatisierter Satz mit Typst \
+      Satz: Automatisierter Satz mit Typst \
       Gesamtherstellung: Christian Prim
       #v(1em)
-      Nur für den persönlichen Gebrauch 
+      Nur für den persönlichen Gebrauch.
     ]
     #pagebreak(to: "odd")
   ]
