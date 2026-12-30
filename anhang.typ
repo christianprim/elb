@@ -269,10 +269,11 @@
   #v(1fr)
 
   \* = Gleichzeitige Herrschaft mit dem Vorgänger bzw. Nachfolger.
-  
+  #v(-.3em)
   ( ) = Jahreszahlen in runden Klammern geben alternative Berechnungen wieder. 
-  
+  #v(-.3em)
   \[ \] = Außerbiblische Namen stehen in eckigen Klammern.  
+  #pagebreak()
   
   #v(1em)
   #strong[Nach dem Exil]

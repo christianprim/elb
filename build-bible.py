@@ -112,7 +112,6 @@ BOOK_NAMES = {
 
 SINGLE_CHAPTER_BOOKS = {"Obad", "Phlm", "2.Joh", "3.Joh", "Jud"}
 
-# Regex aus json2typst.py
 FOOTNOTE_RE = re.compile(
     r"<dl>\s*<dt>.*?</dt>\s*<dd>(.*?)</dd>\s*</dl>",
     re.DOTALL | re.IGNORECASE,
@@ -124,6 +123,10 @@ SMALLCAPS_TAG_RE = re.compile(
 )
 SMALL_TAG_RE = re.compile(
     r"<small>(.*?)</small>",
+    re.DOTALL | re.IGNORECASE,
+)
+ITALIC_TAG_RE = re.compile(
+    r"<i>(.*?)</i>",
     re.DOTALL | re.IGNORECASE,
 )
 HERR_RE = re.compile(r"\bHERR\b")
@@ -163,6 +166,13 @@ def apply_smallcaps_and_escape(text: str) -> str:
         return stash(f"#text(size: 6pt)[{escape_typst(inner)}]")
 
     text = SMALL_TAG_RE.sub(replace_small_tag, text)
+    
+    def replace_italic_tag(match):
+        inner = re.sub(r"<[^>]+>", "", match.group(1))
+        return stash(f"#emph[{escape_typst(inner)}]")
+
+    text = ITALIC_TAG_RE.sub(replace_italic_tag, text)
+    
     text = re.sub(r"<[^>]+>", "", text)
     text = escape_typst(text)
     text = HERR_RE.sub(lambda _: stash("#smallcaps[Herr]"), text)
@@ -211,6 +221,8 @@ def _visible_text_for_measure(token: str) -> str:
     t = re.sub(r"#smallcaps\[([^\]]*)\]", lambda m: m.group(1).upper(), t)
     # #text(size: 6pt)[...] -> Text behalten
     t = re.sub(r"#text\([^)]*\)\[([^\]]*)\]", r"\1", t)
+    # #emph[...] -> Text behalten
+    t = re.sub(r"#emph\[([^\]]*)\]", r"\1", t)
     # Escapes und Versmarken
     t = t.replace("|", "*")
     t = re.sub(r"\\(.)", r"\1", t)
