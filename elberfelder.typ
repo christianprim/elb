@@ -77,6 +77,34 @@
   }
 }
 
+// === PSALMEN-BUCHÜBERSCHRIFT (exakt 4 Zeilen hoch, oben an der Spalte automatisch -0.42em) ===
+#let psalmbook(title) = {
+  parbreak()
+  context {
+    let y = here().position().y
+    let at-top = y <= 1.5cm + 5pt or title == "Erstes Buch"
+    let offset = if at-top { -0.42em } else { 0pt }
+
+    block(
+      height: 3.2em + offset,
+      width: 100%,
+      sticky: true,
+      inset: 0pt,
+      above: 0pt,
+      below: 0pt,
+    )[
+      #set par(first-line-indent: 0pt)
+      #align(left)[
+        #move(dy: offset)[
+          #v(1fr)
+          #text(size: 11pt)[#smallcaps[#title]]
+          #v(0em)
+        ]
+      ]
+    ]
+  }
+}
+
 // === KAPITEL: 1-stellig im Außenrand, 2-stellig ragt 0.9em in den Text (2-Zeilen-Split, ohne wrap-it) ===
 #let kap(num, col: auto, indent: true, justify-last: true, body, rest: none) = {
   chapter-num.update(num)
@@ -126,7 +154,7 @@
           right: if is-right { intrude } else { 0pt },
           bottom: 0pt,
         )[
-          #set par(justify: true, first-line-indent: 0pt, spacing: 0em)
+          #set par(justify: true, first-line-indent: 0pt, spacing: 0.4em)
           #h(0.9em)#body#if justify-last { linebreak(justify: true) }
         ]
       ]
@@ -351,21 +379,19 @@
   set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
 
   show footnote: it => {
-    fn-counter.step()
-    context {
-      let p = here().page()
-      let raw-id = fn-counter.get().first()
-      [#metadata((page: p, id: raw-id, body: it.body)) <fn-entry>]
-      let data = get-page-fns(p)
-      let num = data.num-by-raw.at(str(raw-id), default: 1)
-      h(-.1em)
-      "\u{2060}"
-      // Hochgestellte Zahl in fester Breite (verhindert Zeilenumbruch-Kettenreaktionen!)
-      h(-.1em)
-      "\u{2060}"
-      box(width: 0.65em, align(left, super[#num]))
-    }
+  fn-counter.step()
+  context {
+    let p = here().page()
+    let raw-id = fn-counter.get().first()
+    let data = get-page-fns(p)
+    let num = data.num-by-raw.at(str(raw-id), default: 1)
+    "\u{2060}"
+    box(width: 0.5em, align(left)[
+      #metadata((page: p, id: raw-id, body: it.body)) <fn-entry>
+      #super[#num]
+    ])
   }
+}
   
   show "|": _ => verse() + "\u{2060}"
   // Temporärer Debug-Check: zeigt jedes echte Leerzeichen als roten Punkt

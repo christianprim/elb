@@ -1,0 +1,1844 @@
+[
+  {
+    "lemma": "Abkunft",
+    "mark": true,
+    "display": "Abkunft",
+    "info": "",
+    "text": "➡ Same.",
+    "patterns": []
+  },
+  {
+    "lemma": "Amen",
+    "mark": false,
+    "display": "Amen",
+    "info": "hebr.",
+    "text": "„so ist es“ oder „so sei es“, häufig mit „wahrlich“ übersetzt.",
+    "patterns": []
+  },
+  {
+    "lemma": "anbeten",
+    "mark": true,
+    "regex": true,
+    "display": "anbeten",
+    "info": "griech. proskyneo",
+    "text": "eigentlich „sich niederwerfen“, auch „huldigen, anflehen“. Wo „anbeten“ ohne Kennzeichnung vorkommt, handelt es sich um das griech. Wort sebomai, das auch mit „verehren“ übersetzt wird. „Anbeter“ ohne Kennzeichnung meint Heiden (meist Griechen), die am jüdischen Gottesdienst teilnahmen, ohne durch die Beschneidung ➡ Proselyten im eigentlichen Sinn zu sein und ohne das Gesetz im ganzen Umfang angenommen zu haben.",
+    "patterns": [
+      "\\b(?:anbet(?:e|est|et|en|ete|eten)|angebetet|Anbeter|Anbetern|Anbeters)\\b",
+      "\\b(bet(?:e|est|et|en|ete|eten)\\b[^.;:!?]*?\\b)(an)\\b"
+    ],
+    "include_verses": "Mt 4,9; Mt 4,10; Lk 4,7; Lk 4,8; Joh 4,20; Joh 4,21; Joh 4,22; Joh 4,23; Joh 4,24; Joh 12,20; Apg 7,43; Apg 8,27; Apg 24,11; 1. Kor 14,25; Heb 1,6; Heb 11,21; Off 4,10; Off 5,14; Off 7,11; Off 9,20; Off 11,1; Off 11,16; Off 13,4; Off 13,8; Off 13,12; Off 13,15; Off 14,7; Off 14,9; Off 14,11; Off 15,4; Off 16,2; Off 19,4; Off 19,10; Off 19,20; Off 20,4; Off 22,8; Off 22,9"
+  },
+  {
+    "lemma": "anflehen",
+    "mark": true,
+    "regex": true,
+    "display": "anflehen",
+    "info": "",
+    "text": "➡ anbeten.",
+    "patterns": [
+      "\\b(fleh(?:e|est|et|en|te|ten)\\b[^.;:!?]*?\\b)(an)\\b"
+    ],
+    "include_verses": "Mt 18,26"
+  },
+  {
+    "lemma": "Anstoß",
+    "mark": true,
+    "display": "Anstoß",
+    "info": "",
+    "text": "➡ Ärgernis.",
+    "patterns": [
+      "Anstoß",
+      "Anstoßes"
+    ],
+    "include_verses": "Röm 11,9; 1. Kor 1,23"
+  },
+  {
+    "lemma": "Ärgernis",
+    "mark": true,
+    "display": "Ärgernis",
+    "info": "griech. skandalon",
+    "text": "eigentlich das Stellholz bzw. der Auslöser einer Falle; im übertragenen Sinn „Anstoß, Ärgernis, Fallstrick“, d.h. etwas, was jemand zu Fall bringt oder Missbilligung hervorruft.",
+    "patterns": [
+      "Ärgernis",
+      "Ärgernisse",
+      "Ärgernisses",
+      "Ärgernissen"
+    ]
+  },
+  {
+    "lemma": "Aschera",
+    "mark": false,
+    "display": "Aschera, Plural Ascherim, Ascherot",
+    "info": "",
+    "text": "zu Ehren der ➡ Astoret in die Erde gesetzter Baumstamm mit Zweigen, aber ohne Wurzeln, der oft neben den Altären des ➡ Baal aufgerichtet wurde.",
+    "patterns": []
+  },
+  {
+    "lemma": "Assur",
+    "mark": false,
+    "display": "Assur",
+    "info": "",
+    "text": "Sohn Sems (1. Mo 10,22), dann Name einer Stadt am Tigris, nach der das Volk und das Reich der Assyrer benannt wurden; daher meistens mit „Assyrien, Assyrer“ wiedergegeben.",
+    "patterns": []
+  },
+  {
+    "lemma": "Astoret",
+    "mark": false,
+    "display": "Astoret, Plural Astarot",
+    "info": "hebr.",
+    "text": "weibliche Gottheit der kanaanitischen Völker, die als Himmelskönigin und Fruchtbarkeitsgöttin verehrt wurde (von den Griechen Astarte, von den Assyrern Ischtar genannt).",
+    "patterns": []
+  },
+  {
+    "lemma": "aufbewahren",
+    "mark": true,
+    "display": "aufbewahren, Aufbewahrung",
+    "info": "",
+    "text": "➡ Dienst.",
+    "patterns": ["aufbewahren", "aufbewahrt", "Aufbewahrung"],
+    "include_verses": "2. Mo 16,23; 2. Mo 16,32; 2. Mo 16,33; 2. Mo 16,34; 4. Mo 17,25; 4. Mo 19,9"
+  },
+  {
+    "lemma": "Aufgabe",
+    "mark": true,
+    "display": "Aufgabe",
+    "info": "",
+    "text": "➡ Dienst.",
+    "patterns": ["Aufgabe", "Aufgaben"],
+    "include_verses": "4. Mo 8,26; 1. Chr 25,8; 2. Chr 8,14; 2. Chr 31,16; 2. Chr 31,17; 2. Chr 35,2"
+  },
+  {
+    "lemma": "aufrichtig",
+    "mark": true,
+    "display": "aufrichtig",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": ["aufrichtig"],
+    "include_verses": "Ps 125,4; Spr 20,11; Pred 7,29; Mich 2,7"
+  },
+  {
+    "lemma": "Aussaat",
+    "mark": true,
+    "display": "Aussaat",
+    "info": "",
+    "text": "➡ Same.",
+    "patterns": ["Aussaat"],
+    "include_verses": "3. Mo 27,16; 4. Mo 20,5"
+  },
+  {
+    "lemma": "Baal",
+    "mark": false,
+    "display": "Baal, Plural Baalim",
+    "info": "hebr.",
+    "text": "„Herr“, höchste männliche Gottheit der Kanaaniter.",
+    "patterns": []
+  },
+  {
+    "lemma": "Bach",
+    "mark": false,
+    "display": "Bach, Bachtal, Bachweide",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": []
+  },
+  {
+    "lemma": "Bann",
+    "mark": true,
+    "display": "Bann",
+    "info": "",
+    "text": "➡ verbannen.",
+    "patterns": ["Bann", "Bannes", "Verbannte", "Verbannten"],
+    "include_verses": "3. Mo 27,28; 3. Mo 27,29; 4. Mo 18,14; 5. Mo 7,26; 5. Mo 13,18; Jos 6,17; Jos 6,18; Jos 7,1; Jos 7,11; Jos 7,12; Jos 7,13; Jos 7,15; Jos 22,20; 1. Sam 15,21; 1. Chr 2,7; Jes 34,5; Jes 43,28; Hes 44,29; Sach 14,11; Mal 3,24"
+  },
+  {
+    "lemma": "Barbar",
+    "mark": true,
+    "display": "Barbar",
+    "info": "griech. barbaros",
+    "text": "von den Griechen und Römern verwendete Bezeichnung für alle Völker, die nicht griechischer oder römischer Abstammung waren und eine fremde Sprache sprachen; auch übersetzt mit „Eingeborener“.",
+    "patterns": [
+      "Barbar",
+      "Barbaren"
+    ]
+  },
+  {
+    "lemma": "Beelzebul",
+    "mark": false,
+    "display": "Beelzebul",
+    "info": "",
+    "text": "wahrscheinlich an den Namen des philistäischen Götzen Baal-Sebub (siehe 2. Könige 1,2; „Fliegen-Baal, Herr der Fliegen“) angelehnte Bezeichnung für „Dämonenfürst“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Befehlsgewalt",
+    "mark": true,
+    "display": "Befehlsgewalt",
+    "info": "",
+    "text": "➡ Gewalt.",
+    "patterns": ["Befehlsgewalt"]
+  },
+  {
+    "lemma": "Befugnis",
+    "mark": true,
+    "display": "Befugnis",
+    "info": "",
+    "text": "➡ Gewalt.",
+    "patterns": ["Befugnis"]
+  },
+  {
+    "lemma": "Begattung",
+    "mark": true,
+    "display": "Begattung",
+    "info": "",
+    "text": "➡ Same.",
+    "patterns": ["Begattung"],
+    "include_verses": "3. Mo 18,20; 3. Mo 19,20; 4. Mo 5,13"
+  },
+  {
+    "lemma": "Behemot",
+    "mark": false,
+    "display": "Behemot",
+    "info": "hebr.",
+    "text": "eigentlich Plural von behema „Vieh, großes Tier“, dann auch Bezeichnung für ein großes Wassertier, früher oft als Nil- oder Flusspferd erklärt, vielleicht jedoch ein ausgestorbenes Tier (Saurier; ➡ Leviatan); in Jesaja 30,6 symbolischer Name Ägyptens.",
+    "patterns": []
+  },
+  {
+    "lemma": "Beisasse",
+    "mark": true,
+    "display": "Beisasse",
+    "info": "hebr. toschav",
+    "text": "Einwohner ohne (o. mit eingeschränktem) Bürgerrecht.",
+    "patterns": [
+      "Beisasse",
+      "Beisassen"
+    ]
+  },
+  {
+    "lemma": "Belial",
+    "mark": false,
+    "display": "Belial",
+    "info": "hebr.",
+    "text": "„Nichtswürdiger“, auch Belialsmann, Sohn Belials usw.; in 2. Korinther 6,15 Bezeichnung für den Teufel.",
+    "patterns": []
+  },
+  {
+    "lemma": "Berechtigung",
+    "mark": true,
+    "display": "Berechtigung",
+    "info": "",
+    "text": "➡ Gewalt.",
+    "patterns": []
+  },
+  {
+    "lemma": "bitten",
+    "mark": true,
+    "regex": true,
+    "display": "bitten",
+    "info": "",
+    "text": "➡ ermahnen.",
+    "patterns": [
+      "\\b(?:[Bb]itt(?:e|est|et|en)|[Bb]at(?:st|est|et|en)?|gebeten)\\b"
+    ],
+    "include_verses": "Mt 8,5; Mt 8,31; Mt 8,34; Mt 14,36; Mt 18,29; Mt 18,32; Mt 26,53; Mk 1,40; Mk 5,10; Mk 5,12; Mk 5,18; Mk 5,23; Mk 6,56; Mk 7,32; Mk 8,22; Lk 7,4; Lk 8,31; Lk 8,32; Lk 8,41; Apg 8,31; Apg 9,38; Apg 13,42; Apg 16,9; Apg 16,15; Apg 19,31; Apg 21,12; Apg 24,4; Apg 25,2; Apg 28,14; Röm 15,30; 1. Kor 4,13; 1. Kor 4,16; 2. Kor 9,5; 2. Kor 12,18; 1. Tim 1,3; Phlm 1,9; Phlm 1,10; Heb 13,19; Heb 13,22"
+  },
+  {
+    "lemma": "Boden",
+    "mark": true,
+    "display": "Boden",
+    "info": "",
+    "text": "➡ Busen.",
+    "patterns": ["Boden"],
+    "include_verses": "1. Kön 22,35"
+  },
+  {
+    "lemma": "Brandopfer",
+    "mark": false,
+    "display": "Brandopfer",
+    "info": "hebr. ola",
+    "text": "das höchste israelitische Schlachtopfer, das vollständig auf dem Altar geräuchert wurde.",
+    "patterns": []
+  },
+  {
+    "lemma": "Busen",
+    "mark": true,
+    "display": "Busen",
+    "info": "hebr. cheq, choq",
+    "text": "eig. „Höhlung“; bedeutet auch: „Boden, Gewandbausch, Inneres, Schoß, Untersatz“; im NT griech. kolpos (eig. „Wölbung“): „Schoß, Meeresbucht“.",
+    "patterns": ["Busen"],
+    "include_verses": "1. Kön 1,2; 1. Kön 3,20; Spr 5,20; Klgl 2,12"
+  },
+  {
+    "lemma": "Byssus",
+    "mark": false,
+    "display": "Byssus",
+    "info": "hebr. schesch und buz",
+    "text": "feinster weißer Stoff aus Leinen oder Baumwolle. Im NT wird griech. byssos mit „feine Leinwand“ übersetzt (Lk 16,19), ebenso das davon abgeleitete griech. byssinos (Off 18,12.16; 19,8.14).",
+    "patterns": []
+  },
+  {
+    "lemma": "Cherub",
+    "mark": false,
+    "display": "Cherub, Plural Cherubim",
+    "info": "hebr.",
+    "text": "„Kämpfer, Ergreifender, Großer, Gewaltiger; vertrauter Diener“; geflügeltes himmlisches Wesen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Dekapolis",
+    "mark": false,
+    "display": "Dekapolis",
+    "info": "griech.",
+    "text": "„Zehnstadt“, Landstrich mit zehn Städten im Nordosten des damaligen Palästina.",
+    "patterns": []
+  },
+  {
+    "lemma": "Dienst",
+    "mark": true,
+    "display": "Dienst",
+    "info": "hebr. mischmeret",
+    "text": "vom hebr. Verb schamar „hüten, bewachen, bewahren, beachten, halten“ abgeleitetes Substantiv mit der Grundbedeutung „Bewahrung“, auch wiedergegeben durch: „Aufbewahrung, aufbewahren, Aufgabe, Gewahrsam, treu, Verwahrung, Vorschrift, Wache, Wachtposten, Warte“.",
+    "patterns": ["Dienst", "Dienstes"],
+    "include_verses": "3. Mo 8,35; 3. Mo 18,30; 3. Mo 22,9; 4. Mo 1,53; 4. Mo 3,7; 4. Mo 3,8; 4. Mo 3,25; 4. Mo 3,28; 4. Mo 3,31; 4. Mo 3,32; 4. Mo 3,36; 4. Mo 3,38; 4. Mo 4,27; 4. Mo 4,28; 4. Mo 4,31; 4. Mo 4,32; 4. Mo 8,26; 4. Mo 9,19; 4. Mo 9,23; 4. Mo 18,3; 4. Mo 18,4; 4. Mo 18,5; 4. Mo 18,8; 4. Mo 31,30; 4. Mo 31,47; 1. Kön 2,3; 1. Chr 23,32; 2. Chr 13,11; Neh 12,9; Neh 12,45; Neh 13,30; Hes 40,45; Hes 40,46; Hes 44,8; Hes 44,14; Hes 44,15; Hes 44,16; Hes 48,11; Sach 3,7; Mal 3,14"
+  },
+  {
+    "lemma": "Drache",
+    "mark": true,
+    "display": "Drache",
+    "info": "",
+    "text": "Bezeichnung für ein in den Sagen vieler Völker vorkommendes Feuer speiendes, geflügeltes, schlangenartiges und übermenschliches Mischwesen mit widergöttlichem und menschenfeindlichem Charakter. Wird im AT zur Wiedergabe von hebr. tannin (5. Mo 32,33; Neh 2,13) und nachasch (Hiob 26,13) sowie im NT von griech. drakon (von dem auch das deutsche Wort „Drache“ herrührt) benutzt. Das hebr. Wort tannin, das „der Langgestreckte“ bedeutet, wird jedoch auch mit „Seeungeheuer“ ( z.B. 1. Mo 1,21; in Hes 29,3 und 32,2: tannim) und „Schlange“ (2. Mo 7,9) übersetzt, wobei sich nicht eindeutig bestimmen lässt, an welches Tier hierbei gedacht ist. Während im AT oft menschliche Mächte als tannim oder tannin bezeichnet werden (Nebukadnezar in Jer 51,34, der Pharao in Hes 32,2), ist mit dem Drachen im NT, wo das Wort nur in der Offenbarung vorkommt, immer der Teufel oder Satan gemeint. Die Verwendung dieser Wörter in der Bibel beinhaltet jedoch keine Anerkennung der heidnischen Mythologie, sondern ist ein Rückgriff auf bekannte Bezeichnungen bei den Heidenvölkern, in deren Mitte das Volk Israel wohnte.",
+    "patterns": [
+      "Drache",
+      "Drachen"
+    ]
+  },
+  {
+    "lemma": "dringen",
+    "mark": true,
+    "display": "dringen in jemand",
+    "info": "",
+    "text": "➡ ermahnen.",
+    "patterns": ["drang"],
+    "include_verses": "Lk 15,28"
+  },
+  {
+    "lemma": "eben",
+    "mark": true,
+    "display": "eben",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": ["ebenen"],
+    "include_verses": "Jer 31,9"
+  },
+  {
+    "lemma": "Ebene",
+    "mark": true,
+    "display": "Ebene",
+    "info": "hebr. araba",
+    "text": "die Niederung beiderseits des Jordan und des Toten Meeres bis an den Golf von Akaba (Rotes Meer); im allgemeinen Sinn auch mit „Steppe“ übersetzt (z.B. Hiob 24,5; 39,6).",
+    "patterns": ["Ebene", "Ebenen"],
+    "include_verses": "4. Mo 22,1; 4. Mo 26,3; 4. Mo 26,63; 4. Mo 31,12; 4. Mo 33,48; 4. Mo 33,49; 4. Mo 33,50; 4. Mo 35,1; 4. Mo 36,13; 5. Mo 1,1; 5. Mo 1,7; 5. Mo 2,8; 5. Mo 3,17; 5. Mo 4,49; 5. Mo 11,30; 5. Mo 34,1; 5. Mo 34,8; Jos 3,16; Jos 4,13; Jos 5,10; Jos 8,14; Jos 11,2; Jos 11,16; Jos 12,1; Jos 12,3; Jos 12,8; Jos 13,32; Jos 18,18; 1. Sam 23,24; 2. Sam 2,29; 2. Sam 4,7; 2. Sam 17,16; 2. Kön 14,25; 2. Kön 25,4; 2. Kön 25,5; Hiob 39,21; Jer 39,4; Jer 39,5; Jer 52,7; Jer 52,8; Hes 47,8; Amos 6,14; Sach 14,10"
+  },
+  {
+    "lemma": "Einfalt",
+    "mark": true,
+    "display": "Einfalt",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": ["Einfalt"],
+    "include_verses": "2. Sam 15,11"
+  },
+  {
+    "lemma": "Eingeborener",
+    "mark": true,
+    "display": "Eingeborener",
+    "info": "",
+    "text": "➡ Barbar.",
+    "patterns": ["Eingeborenen"],
+    "include_verses": "Apg 28,2; Apg 28,4"
+  },
+  {
+    "lemma": "entehren",
+    "mark": true,
+    "regex": true,
+    "display": "entehren",
+    "info": "hebr. anah",
+    "text": "eigentlich „bedrücken, demütigen, kasteien“, an einigen Stellen Bezeichnung für erzwungenen außerehelichen Beischlaf (1. Mo 34,2; 5. Mo 21,14; 22,24.29; Ri 19,24; 20,5; 2. Sam 13,12.14.22.32; Klgl 5,11; Hes 22,10.11).",
+    "patterns": [
+      "\\b[Ee]ntehr(?:e|st|t|en|te|test|ten|tet|end(?:e|en|er|es|em)?|t(?:e|en|er|es|em)?)\\b"
+    ],
+    "include_verses": "1. Mo 34,2; 5. Mo 21,14; 5. Mo 22,24; 5. Mo 22,29; Ri 19,24; Ri 20,5; 2. Sam 13,12; 2. Sam 13,14; 2. Sam 13,22; 2. Sam 13,32; Klgl 5,11; Hes 22,10; Hes 22,11"
+  },
+  {
+    "lemma": "Ephod",
+    "mark": false,
+    "display": "Ephod",
+    "info": "hebr.",
+    "text": "eine Art Untergewand bei der Priesterkleidung, das aber auch von anderen Personen getragen wurde; in einigen Fällen auch als Götzenbild verehrt.",
+    "patterns": []
+  },
+  {
+    "lemma": "Erdkreis",
+    "mark": true,
+    "display": "Erdkreis",
+    "info": "hebr. tevel; griech. oikoumene",
+    "text": "eigentlich „die bewohnte (Erde)“, dann auch die gesamte Menschheit.",
+    "patterns": [
+      "Erdkreis",
+      "Erdkreises"
+    ]
+  },
+  {
+    "lemma": "Erhalter",
+    "mark": true,
+    "display": "Erhalter, Erhaltung",
+    "info": "",
+    "text": "➡ Erretter, Errettung.",
+    "patterns": ["Erhalter", "Erhaltung"],
+    "include_verses": "Apg 27,34; 1. Tim 4,10"
+  },
+  {
+    "lemma": "ermahnen",
+    "mark": true,
+    "regex": true,
+    "display": "ermahnen",
+    "info": "griech. parakaleo",
+    "text": "eigentlich „an die Seite rufen“; auch übersetzt mit „bitten, ermuntern, flehen, getrost sein, herbeirufen, in jemand dringen, trösten, zureden“.",
+    "patterns": [
+      "\\b[Ee]rmahn(?:e|st|t|en|te|test|ten|tet|end(?:e|en|er|es|em)?|t(?:e|en|er|es|em)?)\\b"
+    ],
+    "include_verses": "Lk 3,18; Apg 2,40; Apg 11,23; Apg 14,22; Apg 16,40; Apg 20,1; Apg 20,2; Apg 27,33; Apg 27,34; Röm 12,1; Röm 12,8; Röm 16,17; 1. Kor 1,10; 1. Kor 16,15; 2. Kor 2,8; 2. Kor 5,20; 2. Kor 6,1; 2. Kor 10,1; Eph 4,1; Phil 4,2; 1. Thes 2,12; 1. Thes 4,1; 1. Thes 4,10; 1. Thes 5,14; 2. Thes 3,12; 1. Tim 2,1; 1. Tim 5,1; 1. Tim 6,2; 2. Tim 4,2; Tit 1,9; Tit 2,6; Tit 2,15; 1. Pet 2,11; 1. Pet 5,1; 1. Pet 5,12; Jud 1,3"
+  },
+  {
+    "lemma": "Ermahnung",
+    "mark": true,
+    "display": "Ermahnung",
+    "info": "griech. paraklesis",
+    "text": "auch übersetzt mit „Ermunterung, Trost, Zureden“ (➡ ermahnen).",
+    "patterns": ["Ermahnung"],
+    "include_verses": "Apg 13,15; Röm 12,8; 1. Kor 14,3; 1. Thes 2,3; Heb 12,5; Heb 13,22"
+  },
+  {
+    "lemma": "ermuntern",
+    "mark": true,
+    "display": "ermuntern",
+    "info": "",
+    "text": "➡ ermahnen.",
+    "patterns": ["ermuntern", "ermuntert", "ermunterten"],
+    "include_verses": "Apg 15,32; 2. Kor 2,7; 1. Thes 4,18; 1. Thes 5,11; Heb 3,13; Heb 10,25"
+  },
+  {
+    "lemma": "Ermunterung",
+    "mark": true,
+    "display": "Ermunterung",
+    "info": "",
+    "text": "➡ Ermahnung.",
+    "patterns": ["Ermunterung"],
+    "include_verses": "Apg 9,31; Röm 15,4; Röm 15,5; Phil 2,1"
+  },
+  {
+    "lemma": "Erretter",
+    "mark": true,
+    "display": "Erretter",
+    "info": "griech. soter",
+    "text": "Bezeichnung für Gott und Jesus Christus; oft übersetzt mit „Heiland“.",
+    "patterns": ["Erretter"],
+    "include_verses": "Lk 2,11; Apg 13,23"
+  },
+  {
+    "lemma": "Errettung",
+    "mark": true,
+    "display": "Errettung",
+    "info": "griech. soteria",
+    "text": "kann sich sowohl auf eine zeitliche Rettung als auch auf die ewige Errettung beziehen; auch übersetzt mit „Heil, Rettung, Erhaltung“.",
+    "patterns": ["Errettung"],
+    "include_verses": "Röm 10,1; Röm 13,11; 1. Thes 5,8; 1. Thes 5,9; 2. Thes 2,13; 2. Tim 2,10; 2. Tim 3,15; Heb 1,14; Heb 2,3; Heb 2,10; Heb 6,9; Heb 9,28; 1. Pet 1,5; 1. Pet 1,9; 1. Pet 1,10; 1. Pet 2,2; 2. Pet 3,15"
+  },
+  {
+    "lemma": "Erstgeborener",
+    "mark": false,
+    "display": "Erstgeborener, Erstgeburt",
+    "info": "hebr. bechor; griech. prototokos",
+    "text": "bezeichnet nicht nur die Geburtsfolge, sondern auch eine verliehene Vorrangstellung (vgl. Ps 89,28); in Bezug auf Christus: Seine Vorrangstellung als Mensch (z.B. Kol 1,15.18).",
+    "patterns": []
+  },
+  {
+    "lemma": "Fallstrick",
+    "mark": true,
+    "display": "Fallstrick",
+    "info": "",
+    "text": "➡ Ärgernis.",
+    "patterns": ["Fallstrick"],
+    "include_verses": "Off 2,14"
+  },
+  {
+    "lemma": "Fehl",
+    "mark": true,
+    "display": "Fehl",
+    "info": "",
+    "text": "in der Fügung „ohne Fehl“ ➡ vollkommen.",
+    "patterns": ["Fehl"],
+    "include_verses": "2. Mo 12,5; 2. Mo 29,1; 3. Mo 1,3; 3. Mo 1,10; 3. Mo 3,1; 3. Mo 3,6; 3. Mo 4,3; 3. Mo 4,23; 3. Mo 4,28; 3. Mo 4,32; 3. Mo 5,15; 3. Mo 5,18; 3. Mo 5,25; 3. Mo 9,2; 3. Mo 9,3; 3. Mo 14,10; 3. Mo 22,19; 3. Mo 22,21; 3. Mo 23,12; 3. Mo 23,18; 4. Mo 6,14; 4. Mo 19,2; 4. Mo 28,3; 4. Mo 28,9; 4. Mo 28,11; 4. Mo 28,19; 4. Mo 28,31; 4. Mo 29,2; 4. Mo 29,8; 4. Mo 29,13; 4. Mo 29,17; 4. Mo 29,20; 4. Mo 29,23; 4. Mo 29,26; 4. Mo 29,29; 4. Mo 29,32; 4. Mo 29,36; Hes 43,22; Hes 43,23; Hes 43,25; Hes 45,18; Hes 45,23; Hes 46,4; Hes 46,6; Hes 46,13"
+  },
+  {
+    "lemma": "flehen",
+    "mark": true,
+    "display": "flehen",
+    "info": "",
+    "text": "➡ ermahnen.",
+    "patterns": ["flehte"],
+    "include_verses": "2. Kor 12,8"
+  },
+  {
+    "lemma": "Fluss",
+    "mark": true,
+    "regex": true,
+    "display": "Fluss, Flusstal",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": [
+      "\\b(?:Fluss(?:es|e|tal)?|Flüss(?:e|en))\\b"
+    ],
+    "include_verses": "1. Mo 32,24; 3. Mo 11,9; 3. Mo 11,10; 2. Sam 17,13; 2. Sam 24,5; Pred 1,7; Hes 47,5; Hes 47,6; Hes 47,7; Hes 47,9; Hes 47,12"
+  },
+  {
+    "lemma": "freisprechen",
+    "mark": true,
+    "display": "freisprechen",
+    "info": "",
+    "text": "➡ rechtfertigen.",
+    "patterns": ["freigesprochen"],
+    "include_verses": "Röm 6,7"
+  },
+  {
+    "lemma": "Friedensopfer",
+    "mark": false,
+    "display": "Friedensopfer",
+    "info": "hebr. schelem",
+    "text": "auch „Dankopfer“ genannt; ein Schlachtopfer, dessen Fett auf dem Altar geräuchert wurde, während das Fleisch von dem Opfernden und jedem reinen Israeliten gegessen werden konnte.",
+    "patterns": []
+  },
+  {
+    "lemma": "fromm",
+    "mark": true,
+    "display": "fromm",
+    "info": "griech. eusebes",
+    "text": "ehrfürchtig, gottesfürchtig; auch „gottselig“ übersetzt.",
+    "patterns": ["fromm", "frommen"],
+    "include_verses": "Apg 10,2; Apg 10,7"
+  },
+  {
+    "lemma": "Frömmigkeit",
+    "mark": true,
+    "display": "Frömmigkeit",
+    "info": "griech. eusebeia",
+    "text": "Gottesfurcht; auch übersetzt mit „Gottseligkeit“.",
+    "patterns": ["Frömmigkeit"],
+    "include_verses": "Apg 3,12"
+  },
+  {
+    "lemma": "ganz",
+    "mark": true,
+    "display": "ganz",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": ["ganzen", "ganzes"],
+    "include_verses": "3. Mo 3,9; 3. Mo 25,30; Jos 10,13"
+  },
+  {
+    "lemma": "Gebiet",
+    "mark": true,
+    "display": "Gebiet",
+    "info": "",
+    "text": "➡ Gewalt.",
+    "patterns": ["Gebiet"],
+    "include_verses": "Lk 23,7"
+  },
+  {
+    "lemma": "geebnet",
+    "mark": true,
+    "display": "geebnet",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": ["geebneten"],
+    "include_verses": "Esra 8,21"
+  },
+  {
+    "lemma": "gerade",
+    "mark": true,
+    "display": "gerade",
+    "info": "hebr. jaschar, joscher",
+    "text": "auch mit „aufrichtig, eben, geebnet, gerecht, recht, rechtschaffen, redlich, richtig, tüchtig, waagerecht“ wiedergegeben; manchmal substantivisch übersetzt: „Geradheit“ (➡ Jaschar).",
+    "patterns": ["gerade", "geradem"],
+    "include_verses": "5. Mo 32,4; Neh 9,13; Ps 25,8; Ps 33,4; Ps 119,137; Spr 8,9; Spr 14,12; Spr 16,25; Spr 21,2; Spr 21,8; Spr 29,27; Jes 26,7; Hes 1,7; Hos 14,10"
+  },
+  {
+    "lemma": "Geradheit",
+    "mark": true,
+    "display": "Geradheit",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": ["Geradheit"],
+    "include_verses": "Hiob 33,27; Ps 37,14; Ps 111,8"
+  },
+  {
+    "lemma": "gerecht",
+    "mark": true,
+    "display": "gerecht",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": ["gerecht"],
+    "include_verses": "Ps 92,16"
+  },
+  {
+    "lemma": "gerecht hinstellen",
+    "mark": true,
+    "display": "gerecht hinstellen als",
+    "info": "",
+    "text": "➡ rechtfertigen.",
+    "patterns": ["gerecht hinstellen"],
+    "include_verses": "Lk 16,15"
+  },
+  {
+    "lemma": "Geschlecht",
+    "mark": true,
+    "display": "Geschlecht",
+    "info": "",
+    "text": "➡ Same.",
+    "patterns": ["Geschlecht"],
+    "include_verses": "1. Kön 11,14; 2. Kön 25,25; Est 6,13; Est 10,3; Jer 41,1; Hes 17,13; Hes 43,19; Dan 1,3; Dan 9,1"
+  },
+  {
+    "lemma": "Gesetz",
+    "mark": false,
+    "display": "Gesetz",
+    "info": "",
+    "text": "von den verschiedenen Bedeutungen nennen wir hier nur die wichtigsten: 1. Gesetz im allgemeinen Sinn; 2. das dem Volk Israel am Sinai gegebene Gesetzeswerk einschließlich der zehn Gebote (so meistens, z.B. Lk 2,22); 3. nach jüdischem Gebrauch die fünf Bücher Mose (z.B. Lk 24,44); 4. manchmal das gesamte Alte Testament (z.B. Joh 10,34); 5. eine Gesetzmäßigkeit (z.B. Röm 7,23; 8,2).",
+    "patterns": []
+  },
+  {
+    "lemma": "getrost sein",
+    "mark": true,
+    "display": "getrost sein",
+    "info": "",
+    "text": "➡ ermahnen.",
+    "patterns": ["seid getrost"],
+    "include_verses": "2. Kor 13,11"
+  },
+  {
+    "lemma": "Gewahrsam",
+    "mark": true,
+    "display": "Gewahrsam",
+    "info": "",
+    "text": "➡ Dienst.",
+    "patterns": ["Gewahrsam"],
+    "include_verses": "2. Sam 20,3"
+  },
+  {
+    "lemma": "Gewalt",
+    "mark": true,
+    "display": "Gewalt",
+    "info": "griech. exousia",
+    "text": "die Freiheit, das Recht und die Fähigkeit, zu handeln und zu bestimmen; auch übersetzt mit „Befehlsgewalt, Befugnis, Berechtigung, Gebiet, Macht, Obrigkeit, Recht, Vollmacht“.",
+    "patterns": ["Gewalt", "Gewalten"],
+    "include_verses": "Mt 9,6; Mt 9,8; Mt 10,1; Mt 28,18; Mk 2,10; Mk 3,15; Mk 6,7; Mk 13,34; Lk 4,6; Lk 5,24; Lk 9,1; Lk 10,19; Lk 12,5; Lk 12,11; Lk 19,17; Lk 20,20; Lk 22,53; Lk 23,7; Joh 5,27; Joh 10,18; Joh 17,2; Joh 19,10; Joh 19,11; Apg 1,7; Apg 5,4; Apg 8,19; Apg 9,14; Apg 26,18; Röm 13,1; 1. Kor 7,37; 1. Kor 15,24; 2. Kor 10,8; 2. Kor 13,10; Eph 1,21; Eph 2,2; Eph 3,10; Eph 6,12; Kol 1,13; Kol 1,16; Kol 2,10; Kol 2,15; Tit 3,1; 1. Pet 3,22; Jud 1,25; Off 2,26; Off 6,8; Off 9,3; Off 9,10; Off 9,19; Off 11,6; Off 12,10; Off 13,2; Off 13,4; Off 13,5; Off 13,7; Off 13,12; Off 14,18; Off 16,9; Off 17,12; Off 17,13; Off 18,1; Off 20,6"
+  },
+  {
+    "lemma": "Gewandbausch",
+    "mark": true,
+    "display": "Gewandbausch",
+    "info": "",
+    "text": "➡ Busen.",
+    "patterns": ["Gewandbausch"],
+    "include_verses": "2. Mo 4,6; 2. Mo 4,7; 4. Mo 11,12; Spr 6,27; Spr 16,33; Spr 17,23; Spr 21,14"
+  },
+  {
+    "lemma": "gottselig",
+    "mark": true,
+    "display": "gottselig",
+    "info": "",
+    "text": "➡ fromm.",
+    "patterns": ["Gottseligen"],
+    "include_verses": "2. Pet 2,9"
+  },
+  {
+    "lemma": "Gottseligkeit",
+    "mark": true,
+    "display": "Gottseligkeit",
+    "info": "",
+    "text": "➡ Frömmigkeit.",
+    "patterns": ["Gottseligkeit"],
+    "include_verses": "1. Tim 2,2; 1. Tim 3,16; 1. Tim 4,7; 1. Tim 4,8; 1. Tim 6,3; 1. Tim 6,5; 1. Tim 6,6; 1. Tim 6,11; 2. Tim 3,5; Tit 1,1; 2. Pet 1,3; 2. Pet 1,6; 2. Pet 1,7; 2. Pet 3,11"
+  },
+  {
+    "lemma": "Hades",
+    "mark": false,
+    "display": "Hades",
+    "info": "",
+    "text": "in der griechischen Mythologie Bezeichnung für den Gott der Unterwelt und für den Aufenthaltsort der Geister der Verstorbenen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Halleluja",
+    "mark": false,
+    "display": "Halleluja",
+    "info": "hebr.",
+    "text": "Lobt Jah (Kurzform von Jehova bzw. Jahwe) ➡ HERR.",
+    "patterns": []
+  },
+  {
+    "lemma": "Hauptmann",
+    "mark": true,
+    "display": "Hauptmann, -leute",
+    "info": "griech. strategos",
+    "text": "höchste Beamte der römischen Koloniestädte, die die oberste Gerichtsbarkeit ausübten; auch Oberaufseher des Tempels in Jerusalem. Hauptmann [griech. hekatontarchos] ohne Kennzeichnung ist der Centurio, der im römischen Heer eine Abteilung von hundert Mann (1/60 einer Legion) befehligte.",
+    "patterns": ["Hauptmann", "Hauptleute", "Hauptleuten"],
+    "include_verses": "Lk 22,4; Lk 22,52; Apg 4,1; Apg 5,24; Apg 5,26; Apg 16,20; Apg 16,22; Apg 16,35; Apg 16,36; Apg 16,38"
+  },
+  {
+    "lemma": "Hebopfer",
+    "mark": false,
+    "display": "Hebopfer",
+    "info": "hebr. teruma",
+    "text": "eigentlich „Hebe“, d.h. ein Opfer, das zum Himmel gehoben und so Gott geweiht wurde; dann auch allgemein eine Gabe.",
+    "patterns": []
+  },
+  {
+    "lemma": "Heil",
+    "mark": true,
+    "display": "Heil",
+    "info": "",
+    "text": "➡ Errettung.",
+    "patterns": ["Heil", "Heils"],
+    "include_verses": "Lk 1,69; Lk 1,77; Lk 19,9; Joh 4,22; Apg 4,12; Apg 13,26; Apg 13,47; Apg 16,17; Röm 1,16; Röm 10,10; Röm 11,11; 2. Kor 1,6; 2. Kor 6,2; 2. Kor 7,10; Eph 1,13; Phil 1,19; Phil 1,28; Phil 2,12; Heb 5,9; Jud 1,3; Off 7,10; Off 12,10; Off 19,1"
+  },
+  {
+    "lemma": "Heiland",
+    "mark": true,
+    "display": "Heiland",
+    "info": "",
+    "text": "➡ Erretter.",
+    "patterns": [
+      "Heiland",
+      "Heilandes",
+      "Heilands"
+    ],
+    "include_verses": "Lk 1,47; Joh 4,42; Apg 5,31; Eph 5,23; Phil 3,20; 1. Tim 1,1; 2. Tim 1,10; Tit 1,4; Tit 2,13; Tit 3,6; 2. Pet 1,1; 2. Pet 1,11; 2. Pet 2,20; 2. Pet 3,2; 2. Pet 3,18; 1. Joh 4,14; Jud 1,25"
+  },
+  {
+    "lemma": "herbeirufen",
+    "mark": true,
+    "display": "herbeirufen",
+    "info": "",
+    "text": "➡ ermahnen.",
+    "patterns": ["herbeigerufen"],
+    "include_verses": "Apg 28,20"
+  },
+  {
+    "lemma": "HERR",
+    "mark": false,
+    "display": "HERR",
+    "info": "",
+    "text": "wird zur Wiedergabe des hebr. Gottesnamens JHWH (Jahwe, Jehova) verwendet. Der Name Jah ist wohl eine Kurzform des hebr. Namens, die vielleicht mehr auf die absolute als auf die ewige Existenz Gottes hinweist (s. das Vorwort). Herr steht im AT für hebr. Adonai.",
+    "patterns": []
+  },
+  {
+    "lemma": "hinstellen",
+    "mark": true,
+    "display": "hinstellen als gerecht",
+    "info": "",
+    "text": "➡ rechtfertigen.",
+    "patterns": ["als gerecht hinstellen"],
+    "include_verses": "Lk 16,15"
+  },
+  {
+    "lemma": "Hölle",
+    "mark": false,
+    "display": "Hölle",
+    "info": "griech. geenna",
+    "text": "Gehenna, geht auf hebräisch Ge-Hinnom „Tal Hinnoms (oder: der Wehklage)“ zurück und bezeichnet den Ort ewiger Pein.",
+    "patterns": []
+  },
+  {
+    "lemma": "Hosanna",
+    "mark": false,
+    "display": "Hosanna",
+    "info": "hebr.",
+    "text": "Rette doch!",
+    "patterns": []
+  },
+  {
+    "lemma": "huldigen",
+    "mark": true,
+    "regex": true,
+    "display": "huldigen",
+    "info": "",
+    "text": "➡ anbeten.",
+    "patterns": [
+      "\\b[hH]uldig(?:e|st|t|en|te|ten|test|tet)\\b"
+    ],
+    "include_verses": "Mt 2,2; Mt 2,8; Mt 2,11; Mt 28,9; Mk 15,19; Apg 10,25"
+  },
+  {
+    "lemma": "Inneres",
+    "mark": false,
+    "display": "Inneres",
+    "info": "",
+    "text": "➡ Busen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Jah",
+    "mark": false,
+    "display": "Jah",
+    "info": "",
+    "text": "➡ HERR.",
+    "patterns": []
+  },
+  {
+    "lemma": "Jaschar",
+    "mark": false,
+    "display": "Jaschar",
+    "info": "",
+    "text": "eigentlich ➡ gerade. Das Buch Jaschar, d.i. „Buch des Rechtschaffenen“ (Jos 10,13), ist eine uns unbekannte Schrift.",
+    "patterns": []
+  },
+  {
+    "lemma": "Joch",
+    "mark": true,
+    "display": "Joch",
+    "info": "hebr. mot, mota, ol, zemed; griech. zygos",
+    "text": "auf der Stirn oder dem Nacken eines Zugtieres liegender Teil des Zuggeschirrs, auch mit „Jochstab, Paar“ übersetzt (im übertragenen Sinn drückende Last bzw. Zweigespann). Als Flächenmaß wird „Joch“ in 1. Samuel 14,14; Jesaja 5,10 benutzt. Die Bedeutung „Waage“ kommt nur in Offenbarung 6,5 vor.",
+    "patterns": [
+      "Joch",
+      "Joche",
+      "Joches",
+      "Jochs"
+    ]
+  },
+  {
+    "lemma": "Kamos",
+    "mark": false,
+    "display": "Kamos",
+    "info": "hebr. Kemosch",
+    "text": "die höchste Gottheit der Moabiter und Ammoniter (siehe Ri 11,24).",
+    "patterns": []
+  },
+  {
+    "lemma": "Kedar",
+    "mark": false,
+    "display": "Kedar",
+    "info": "",
+    "text": "Beduinenstämme zwischen Nordarabien und Babylonien (Kedar war ein Sohn Ismaels; siehe 1. Mo 25,13).",
+    "patterns": []
+  },
+  {
+    "lemma": "Keretiter",
+    "mark": false,
+    "display": "Keretiter",
+    "info": "",
+    "text": "Die Keretiter und die Peletiter (oder: Krethi und Plethi) bildeten, wie aus den entsprechenden Bibelstellen hervorzugehen scheint, die Leibgarde des Königs von Israel. Vermutlich sind unter ihnen zwei verschiedene Klassen der aus Kreta eingewanderten Philister zu verstehen, da die Keretiter an mehreren Stellen als gleichbedeutend mit den Philistern angeführt werden (vgl. 1. Sam 30,14; 2. Sam15,18; Hes 25,16; Zeph 2,5).",
+    "patterns": []
+  },
+  {
+    "lemma": "Kesita",
+    "mark": false,
+    "display": "Kesita",
+    "info": "",
+    "text": "bestimmte Menge oder Gewichtseinheit an Gold oder Silber, die in sehr früher Zeit als Zahlungsmittel verwendet wurde (kommt nur in 1. Mo 33,19; Jos 24,32 und Hiob 42,11 vor).",
+    "patterns": []
+  },
+  {
+    "lemma": "Kind",
+    "mark": false,
+    "display": "Kind",
+    "info": "griech. paidion",
+    "text": "bezeichnet sowohl konkret als auch im übertragenen Sinn ein kleines Kind (im Griech. Verkleinerungsform von pais „Knabe, Kind, Knecht“).",
+    "patterns": []
+  },
+  {
+    "lemma": "Kluft",
+    "mark": false,
+    "display": "Kluft",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": []
+  },
+  {
+    "lemma": "Knecht",
+    "mark": false,
+    "display": "Knecht",
+    "info": "griech. doulos",
+    "text": "Leibeigener, Diener, auch übersetzt mit „Sklave“. Dagegen bedeutet „Knecht“ [griech. pais] ohne Kennzeichnung eigentlich „Knabe“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Lauterkeit",
+    "mark": false,
+    "display": "Lauterkeit",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Leviatan",
+    "mark": false,
+    "display": "Leviatan",
+    "info": "hebr.",
+    "text": "Bezeichnung für ein großes, im Wasser lebendes Tier, vielleicht das Krokodil oder ein ausgestorbenes Tier (Saurier; ➡ Behemot).",
+    "patterns": []
+  },
+  {
+    "lemma": "Leviten",
+    "mark": false,
+    "display": "Leviten",
+    "info": "",
+    "text": "Nachkommen Levis, des Sohnes Jakobs (1. Mo 29,34). Der Stamm Levi, zu dem auch die Priester gehörten, wurde von Gott zum Dienst am Zelt der Zusammenkunft erwählt (4. Mo 3,5ff.).",
+    "patterns": []
+  },
+  {
+    "lemma": "Macht",
+    "mark": false,
+    "display": "Macht",
+    "info": "",
+    "text": "➡ Gewalt.",
+    "patterns": []
+  },
+  {
+    "lemma": "Mammon",
+    "mark": true,
+    "display": "Mammon",
+    "info": "",
+    "text": "aramäische Bezeichnung für Reichtum oder Besitz; wird auch personifiziert gebraucht.",
+    "patterns": [
+      "Mammon",
+      "Mammons"
+    ]
+  },
+  {
+    "lemma": "Meeresbucht",
+    "mark": true,
+    "display": "Meeresbucht",
+    "info": "",
+    "text": "➡ Busen.",
+    "patterns": [
+      "Meeresbucht",
+      "Meeresbuchten"
+    ]
+  },
+  {
+    "lemma": "Milkom",
+    "mark": false,
+    "display": "Milkom",
+    "info": "",
+    "text": "bedeutet „König“; die höchste männliche Gottheit der Ammoniter, der auch Kinder geopfert wurden, auch Molech (im NT Moloch) genannt.",
+    "patterns": []
+  },
+  {
+    "lemma": "Molech",
+    "mark": false,
+    "display": "Molech",
+    "info": "",
+    "text": "➡ Milkom.",
+    "patterns": []
+  },
+  {
+    "lemma": "Myriaden",
+    "mark": true,
+    "display": "Myriaden",
+    "info": "",
+    "text": "aus dem Griech. stammende Bezeichnung für eine nicht genau bestimmte große Anzahl; auch übersetzt mit „Tausend(e), Zehntausend(e)“.",
+    "patterns": [
+      "Myriade",
+      "Myriaden"
+    ]
+  },
+  {
+    "lemma": "Nachkomme",
+    "mark": true,
+    "display": "Nachkomme, Nachkommenschaft",
+    "info": "",
+    "text": "➡ Same.",
+    "patterns": [
+      "Nachkomme",
+      "Nachkommen",
+      "Nachkommenschaft"
+    ]
+  },
+  {
+    "lemma": "Nationen",
+    "mark": false,
+    "display": "Nationen",
+    "info": "hebr. gojim; griech. ethne",
+    "text": "Bezeichnung für die nichtjüdischen Völker („Heiden“).",
+    "patterns": []
+  },
+  {
+    "lemma": "Nazaräer",
+    "mark": false,
+    "display": "Nazaräer, Nazarener",
+    "info": "griech. Nazoraios, Nazarenos",
+    "text": "in den Evangelien verwendete Herkunftsbezeichnung für den Herrn Jesus mit der Bedeutung „von Nazareth“, in Apostelgeschichte 24,5 auch für die Christen. Die unterschiedliche Schreibweise ist bislang nicht eindeutig erklärt. Wahrscheinlich gehen sowohl der Ortsname „Nazareth“ als auch die Bezeichnungen „Nazaräer“ und „Nazarener“ zurück auf hebr. nezer „Spross“ (s. Mt 2,23; Jes 11,1; Sach 6,12).",
+    "patterns": []
+  },
+  {
+    "lemma": "Nethinim",
+    "mark": false,
+    "display": "Nethinim",
+    "info": "hebr",
+    "text": "eigentlich „Gegebene“, d.h. wohl untergeordnete Tempeldiener, die jedoch im Unterschied zu den ➡ Leviten offenbar nicht von Gott zu ihrem Dienst bestimmt worden waren.",
+    "patterns": []
+  },
+  {
+    "lemma": "Niederung",
+    "mark": false,
+    "display": "Niederung",
+    "info": "hebr. schephela",
+    "text": "der Küstenstrich zwischen Japho (im NT Joppe, heute Jaffa) und Gaza.",
+    "patterns": []
+  },
+  {
+    "lemma": "niederwerfen",
+    "mark": false,
+    "display": "niederwerfen, sich",
+    "info": "",
+    "text": "➡ anbeten.",
+    "patterns": []
+  },
+  {
+    "lemma": "Oberster",
+    "mark": false,
+    "display": "Oberster",
+    "info": "griech. chiliarchos",
+    "text": "Anführer einer Tausendschaft Soldaten; Befehlshaber einer Kohorte (➡ Schar).",
+    "patterns": []
+  },
+  {
+    "lemma": "Obrigkeit",
+    "mark": false,
+    "display": "Obrigkeit",
+    "info": "",
+    "text": "➡ Gewalt.",
+    "patterns": []
+  },
+  {
+    "lemma": "Paar",
+    "mark": false,
+    "display": "Paar",
+    "info": "",
+    "text": "➡ Joch.",
+    "patterns": []
+  },
+  {
+    "lemma": "Paradies",
+    "mark": false,
+    "display": "Paradies",
+    "info": "griech. paradeisos",
+    "text": "im NT Bezeichnung für den glückseligen Aufenthaltsort der Seelen der entschlafenen Gläubigen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Passah",
+    "mark": false,
+    "display": "Passah",
+    "info": "hebr. pessach",
+    "text": "eigentlich „Vorübergehen“; Name des ersten Festes des HERRN, das zur Erinnerung an die Tötung der Erstgeborenen der Ägypter und an den Auszug der Israeliten aus Ägypten gefeiert wurde (2. Mo 12; 3. Mo 23,5).",
+    "patterns": []
+  },
+  {
+    "lemma": "Peletiter",
+    "mark": false,
+    "display": "Peletiter",
+    "info": "",
+    "text": "➡ Keretiter.",
+    "patterns": []
+  },
+  {
+    "lemma": "Prätorium",
+    "mark": false,
+    "display": "Prätorium",
+    "info": "",
+    "text": "Bezeichnung für den Amtssitz des römischen Statthalters in der Provinz oder für die kaiserliche Leibwache bzw. den kaiserlichen Hof.",
+    "patterns": []
+  },
+  {
+    "lemma": "Probe",
+    "mark": false,
+    "display": "Probe",
+    "info": "",
+    "text": "in der Fügung „auf die Probe stellen“: ➡ versuchen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Prokonsul",
+    "mark": false,
+    "display": "Prokonsul",
+    "info": "",
+    "text": "Statthalter gewisser römischer Provinzen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Proselyt",
+    "mark": false,
+    "display": "Proselyt",
+    "info": "",
+    "text": "Heide, der durch die Annahme der Beschneidung zum Judentum übergetreten war.",
+    "patterns": []
+  },
+  {
+    "lemma": "prüfen",
+    "mark": false,
+    "display": "prüfen, Prüfung",
+    "info": "",
+    "text": "➡ versuchen, Versuchung.",
+    "patterns": []
+  },
+  {
+    "lemma": "Psalm",
+    "mark": false,
+    "display": "Psalm",
+    "info": "",
+    "text": "Die hebr. Überschrift des ganzen Buches der Psalmen bedeutet „Lobgesänge“ [hebr. tehillim]. Das in verschiedenen Überschriften vorkommende Wort „Psalm“ [griech. psalmos, hebr. mismor] bedeutet „Gesang mit Musikbegleitung, Singspiel“ (z.B. Ps 3 und 4). Ebenso bedeutet der Ausdruck „Psalmen singen“ eigentlich „singspielen“ (hebr. samar; z.B. Ps 21,14).",
+    "patterns": []
+  },
+  {
+    "lemma": "Rabbi",
+    "mark": false,
+    "display": "Rabbi",
+    "info": "",
+    "text": "hebräisch-aramäische Bezeichnung für einen Gesetzeslehrer, eigentlich „mein Herr“; Rabbuni ist eine gesteigerte Anredeform: „mein Gebieter“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Rabsake",
+    "mark": false,
+    "display": "Rabsake",
+    "info": "",
+    "text": "assyrischer Titel eines Heerführers mit der ursprünglichen Bedeutung „Obermundschenk“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Rabsaris",
+    "mark": false,
+    "display": "Rabsaris",
+    "info": "",
+    "text": "assyrischer Titel eines Heerführers mit der ursprünglichen Bedeutung „Obereunuch, Oberkämmerer“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Rahab",
+    "mark": false,
+    "display": "Rahab",
+    "info": "hebr.",
+    "text": "eigentlich „Ungestüm, Übermut, Prahlerei, Dränger, Feind“, wohl Bezeichnung für ein Seeungeheuer; auch Sinnbild des Landes Ägypten.",
+    "patterns": []
+  },
+  {
+    "lemma": "Recht",
+    "mark": false,
+    "display": "Recht",
+    "info": "",
+    "text": "➡ Gewalt.",
+    "patterns": []
+  },
+  {
+    "lemma": "recht",
+    "mark": false,
+    "display": "recht",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": []
+  },
+  {
+    "lemma": "rechtfertigen",
+    "mark": false,
+    "display": "rechtfertigen",
+    "info": "griech. dikaioo",
+    "text": "für gerecht erklären, als gerecht behandeln, freilassen; auch übersetzt mit „als gerecht hinstellen, freisprechen“.",
+    "patterns": []
+  },
+  {
+    "lemma": "rechtschaffen",
+    "mark": false,
+    "display": "rechtschaffen",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": []
+  },
+  {
+    "lemma": "redlich",
+    "mark": false,
+    "display": "redlich",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": []
+  },
+  {
+    "lemma": "Redlichkeit",
+    "mark": false,
+    "display": "Redlichkeit",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Reich",
+    "mark": false,
+    "display": "Reich",
+    "info": "hebr. mamelacha; griech. basileia",
+    "text": "eigentlich „Königreich“, auch übersetzt mit „Königtum“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Rettung",
+    "mark": false,
+    "display": "Rettung",
+    "info": "",
+    "text": "➡ Errettung.",
+    "patterns": []
+  },
+  {
+    "lemma": "richtig",
+    "mark": false,
+    "display": "richtig",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": []
+  },
+  {
+    "lemma": "Rüsttag",
+    "mark": true,
+    "display": "Rüsttag",
+    "info": "griech. paraskeue",
+    "text": "➡ Vortag oder Vorabend eines Sabbats und eines jüdischen Festes.",
+    "patterns": [
+      "Rüsttag",
+      "Rüsttage",
+      "Rüsttages",
+      "Rüsttags"
+    ]
+  },
+  {
+    "lemma": "Rutenträger",
+    "mark": true,
+    "display": "Rutenträger",
+    "info": "griech. rabdouchos",
+    "text": "Gerichtsdiener oder Bote (nur in Apg 16).",
+    "patterns": [
+      "Rutenträger",
+      "Rutenträgern",
+      "Rutenträgers"
+    ]
+  },
+  {
+    "lemma": "Saat",
+    "mark": false,
+    "display": "Saat, Saatkorn",
+    "info": "",
+    "text": "➡ Same.",
+    "patterns": []
+  },
+  {
+    "lemma": "Sabbat",
+    "mark": false,
+    "display": "Sabbat",
+    "info": "hebr. schabbat",
+    "text": "der siebte Schöpfungstag, an dem Gott ruhte (1. Mo 2,1-3) und der deshalb auch im Gesetz vom Sinai als Ruhetag verordnet wurde (2. Mo 20,8-11). Er entspricht unserem Samstag oder Sonnabend.",
+    "patterns": []
+  },
+  {
+    "lemma": "Same",
+    "mark": true,
+    "display": "Same",
+    "info": "hebr. sera, griech. sperma",
+    "text": "eigentlich „Samenkorn“; auch mit „Abkunft, Aussaat, Begattung, Geschlecht, Nachkomme, Nachkommenschaft, Saat, Saatkorn, Samenkorn“ übersetzt. Das Wort kann sowohl Singular- wie Pluralbedeutung haben.",
+    "patterns": [
+      "Same",
+      "Samen",
+      "Samens"
+    ]
+  },
+  {
+    "lemma": "Samenkorn",
+    "mark": true,
+    "display": "Samenkorn",
+    "info": "",
+    "text": "➡ Same.",
+    "patterns": [
+      "Samenkorn",
+      "Samenkörner",
+      "Samenkörnern"
+    ]
+  },
+  {
+    "lemma": "Satan",
+    "mark": false,
+    "display": "Satan",
+    "info": "hebr.",
+    "text": "eigentlich „Anfeinder, Widersacher“; Bezeichnung für den Teufel, im AT auch als Bezeichnung für Personen gebraucht, die anderen widerstehen (z.B. in 4. Mo 22,22; 1. Sam 29,4; Ps 109,6).",
+    "patterns": []
+  },
+  {
+    "lemma": "Satrap",
+    "mark": false,
+    "display": "Satrap",
+    "info": "",
+    "text": "Titel der Provinzstatthalter des persischen Reiches (in den Büchern Esra, Esther und Daniel).",
+    "patterns": []
+  },
+  {
+    "lemma": "Schacht",
+    "mark": false,
+    "display": "Schacht",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": []
+  },
+  {
+    "lemma": "Schar",
+    "mark": false,
+    "display": "Schar",
+    "info": "griech. speira",
+    "text": "eine römische Kohorte (ca. 600 Soldaten), d.h. der zehnte Teil einer Legion (➡ Oberster).",
+    "patterns": []
+  },
+  {
+    "lemma": "Scheba",
+    "mark": false,
+    "display": "Scheba",
+    "info": "",
+    "text": "Land und Volk in Südarabien.",
+    "patterns": []
+  },
+  {
+    "lemma": "Scheol",
+    "mark": false,
+    "display": "Scheol",
+    "info": "hebr.",
+    "text": "eigentlich „Grube“, dann auch der Aufenthaltsort der Seelen der Gestorbenen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Schoß",
+    "mark": false,
+    "display": "Schoß",
+    "info": "",
+    "text": "➡ Busen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Schuldopfer",
+    "mark": false,
+    "display": "Schuldopfer",
+    "info": "hebr. ascham",
+    "text": "Opfer, das bei bestimmten Sünden dargebracht werden musste.",
+    "patterns": []
+  },
+  {
+    "lemma": "Schwefelstrom",
+    "mark": true,
+    "display": "Schwefelstrom",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": [
+      "Schwefelstrom",
+      "Schwefelstroms"
+    ]
+  },
+  {
+    "lemma": "Sela",
+    "mark": false,
+    "display": "Sela",
+    "info": "hebr.",
+    "text": "häufig in den Psalmen vorkommendes Wort, wahrscheinlich Zeichen für eine Pause, vielleicht auch für ein Zwischenspiel oder die Verstärkung der begleitenden Musik.",
+    "patterns": []
+  },
+  {
+    "lemma": "Sklave",
+    "mark": false,
+    "display": "Sklave",
+    "info": "",
+    "text": "➡ Knecht.",
+    "patterns": []
+  },
+  {
+    "lemma": "Speisopfer",
+    "mark": false,
+    "display": "Speisopfer",
+    "info": "hebr. mincha",
+    "text": "eigentlich „Geschenk, Gabe“, auch „Opfer“ im allgemeinen Sinn. Es bestand aus Mehl oder Gebäck, wovon ein Teil für Gott auf dem Altar dargebracht wurde und das Übrige von den Priestern gegessen werden durfte.",
+    "patterns": []
+  },
+  {
+    "lemma": "Sprache",
+    "mark": false,
+    "display": "Sprache",
+    "info": "griech. glossa",
+    "text": "im Griechischen dasselbe Wort wie „Zunge“. Die Gabe des Redens in Sprachen im Neuen Testament äußerte sich in bestehenden Sprachen, die nur diejenigen verstehen konnten, die sie kannten. Ein ekstatisches, stammelndes und unverständliches „Zungenreden“ kann aus dem Neuen Testament nicht entnommen werden.",
+    "patterns": []
+  },
+  {
+    "lemma": "Steppe",
+    "mark": false,
+    "display": "Steppe",
+    "info": "",
+    "text": "➡ Ebene.",
+    "patterns": []
+  },
+  {
+    "lemma": "Strom",
+    "mark": false,
+    "display": "Strom",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": []
+  },
+  {
+    "lemma": "Stufenlied",
+    "mark": true,
+    "display": "Stufenlied",
+    "info": "hebr. schir hammaalot",
+    "text": "Überschriften der Psalmen 120-134, eigentlich „Lied der Hinaufgänge“ (in Ps 121 hebr. schir lammaalot „Lied zu Hinaufgängen“). Meistens als Lieder beim Zug oder Hinaufgehen zum Tempel erklärt, vielleicht jedoch als prophetische Aussagen über die zukünftige Umkehr des Volkes Israel zu Gott zu deuten.",
+    "patterns": [
+      "Stufenlied",
+      "Stufenlieder",
+      "Stufenliedern"
+    ]
+  },
+  {
+    "lemma": "Sündopfer",
+    "mark": false,
+    "display": "Sündopfer",
+    "info": "hebr. chattat",
+    "text": "Opfer, das der Israelit bringen musste, wenn er gesündigt hatte.",
+    "patterns": []
+  },
+  {
+    "lemma": "Synagoge",
+    "mark": false,
+    "display": "Synagoge",
+    "info": "griech. synagoge",
+    "text": "Versammlungsstätte der Juden zum Gottesdienst, wo Gebet, Schriftlesung und Auslegung stattfanden.",
+    "patterns": []
+  },
+  {
+    "lemma": "Synedrium",
+    "mark": false,
+    "display": "Synedrium",
+    "info": "griech. synedrion",
+    "text": "höchste Ratsversammlung und oberster Gerichtshof der Juden, bestehend aus Hohenpriestern, Ältesten und Schriftgelehrten; auch das örtliche Gericht in einzelnen Städten (z.B. Mt 10,17).",
+    "patterns": []
+  },
+  {
+    "lemma": "Tal",
+    "mark": false,
+    "display": "Tal",
+    "info": "hebr. nachal",
+    "text": "Das Wort bezeichnet allgemein alle Wildbäche und Flüsse des damaligen Palästina, und zwar sowohl den Fluss selbst als auch die Schlucht oder das Tal, in dem er fließt; auch übersetzt durch „Bach“ (sowie in den Zusammensetzungen „Bachtal, Bachweide, Wasserbach, Weidenbach, Wildbach“), „Fluss“ („Flusstal“), „Kluft, Strom“ („Schwefelstrom“).",
+    "patterns": []
+  },
+  {
+    "lemma": "Tarsis",
+    "mark": false,
+    "display": "Tarsis",
+    "info": "hebr. Tarschisch",
+    "text": "Küstengegend am westlichen Mittelmeer, wahrscheinlich in Südspanien, wo verschiedene Erze (u.a. Silber) gefunden wurden. Hier hatten die Kaufleute von Tyrus in ältester Zeit eine Niederlassung gegründet. – Tarsis-Schiffe waren zunächst die für die langen Fahrten dorthin gebauten Schiffe, später aber wohl auch große Seeschiffe überhaupt.",
+    "patterns": []
+  },
+  {
+    "lemma": "Tartan",
+    "mark": false,
+    "display": "Tartan",
+    "info": "",
+    "text": "assyrischer Titel des obersten Feldherrn.",
+    "patterns": []
+  },
+  {
+    "lemma": "Tartsche",
+    "mark": true,
+    "display": "Tartsche",
+    "info": "hebr. magen",
+    "text": "wohl ein kleiner länglich-runder oder viereckiger Schild (gewöhnlich mit „Schild“ übersetzt). Das Wort „Schild“ mit Anmerkung „der große, den ganzen Mann schützende Schild“ steht für hebr. zinna.",
+    "patterns": [
+      "Tartsche",
+      "Tartschen"
+    ]
+  },
+  {
+    "lemma": "Tempel",
+    "mark": false,
+    "display": "Tempel",
+    "info": "griech. naos",
+    "text": "das eigentliche Heiligtum; „Tempel“ [griech. hieron] ohne Kennzeichnung meint den gesamten Tempelbezirk mit allen seinen Gebäuden.",
+    "patterns": []
+  },
+  {
+    "lemma": "Teraphim",
+    "mark": false,
+    "display": "Teraphim",
+    "info": "hebr.",
+    "text": "Hausgötzen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Trankopfer",
+    "mark": false,
+    "display": "Trankopfer",
+    "info": "hebr. nesek",
+    "text": "eigentlich eine Spende; eine kleine Menge Wein, die oft als Ergänzung der Schlachtopfer diente.",
+    "patterns": []
+  },
+  {
+    "lemma": "treu",
+    "mark": false,
+    "display": "treu",
+    "info": "",
+    "text": "➡ Dienst.",
+    "patterns": []
+  },
+  {
+    "lemma": "Trost",
+    "mark": false,
+    "display": "Trost",
+    "info": "",
+    "text": "➡ Ermahnung.",
+    "patterns": []
+  },
+  {
+    "lemma": "trösten",
+    "mark": false,
+    "display": "trösten",
+    "info": "",
+    "text": "➡ ermahnen.",
+    "patterns": []
+  },
+  {
+    "lemma": "tüchtig",
+    "mark": false,
+    "display": "tüchtig",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": []
+  },
+  {
+    "lemma": "Tummim",
+    "mark": false,
+    "display": "Tummim",
+    "info": "hebr.",
+    "text": "eigentlich „Vollkommenheiten“; die Urim und Tummim befanden sich im Brustschild des Hohenpriesters (➡ vollkommen).",
+    "patterns": []
+  },
+  {
+    "lemma": "unsträflich",
+    "mark": false,
+    "display": "unsträflich, Unsträflichkeit",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": []
+  },
+  {
+    "lemma": "untadelig",
+    "mark": false,
+    "display": "untadelig",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Unterpfand",
+    "mark": true,
+    "display": "Unterpfand",
+    "info": "griech. arrabon",
+    "text": "Anzahlung, die einen Teil der Gesamtzahlung vorwegnimmt und so den Rechtsanspruch bestätigt; das Angeld. Wird im übertragenen Sinn gebraucht.",
+    "patterns": [
+      "Unterpfand",
+      "Unterpfandes",
+      "Unterpfands"
+    ]
+  },
+  {
+    "lemma": "Untersatz",
+    "mark": false,
+    "display": "Untersatz",
+    "info": "",
+    "text": "➡ Busen.",
+    "patterns": []
+  },
+  {
+    "lemma": "unverletzt",
+    "mark": false,
+    "display": "unverletzt",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": []
+  },
+  {
+    "lemma": "unversehrt",
+    "mark": false,
+    "display": "unversehrt",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Urim",
+    "mark": false,
+    "display": "Urim",
+    "info": "hebr.",
+    "text": "eigentlich „Lichter“; die Urim und Tummim befanden sich im Brustschild des Hohenpriesters.",
+    "patterns": []
+  },
+  {
+    "lemma": "verbannen",
+    "mark": false,
+    "display": "verbannen",
+    "info": "hebr. charam, cherem",
+    "text": "eigentlich „abschneiden, ausschließen“, dann auch „vertilgen, der Vertilgung weihen, zerstören“. Im Auftrag des HERRN verbanntes Gut gehörte Ihm, während verbannte Menschen getötet werden mussten (s. 3. Mo 27,28.29).",
+    "patterns": []
+  },
+  {
+    "lemma": "verkündigen",
+    "mark": false,
+    "display": "verkündigen",
+    "info": "griech. euangelizein",
+    "text": "eigentlich „gute Botschaft verkündigen“ oder „das Evangelium verkündigen“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Versammlung",
+    "mark": false,
+    "display": "Versammlung",
+    "info": "griech. ekklesia",
+    "text": "ursprünglich eine einberufene Versammlung (Apg 19,39), eine Menschenansammlung (Apg 19,32.40), die Volksgemeinde Israels (Apg 7,38; Heb 2,12); meistens jedoch auf die Gesamtheit aller Christen an einem Ort, weltweit oder in ihrer Vollendung (alle Christen aller Zeiten) bezogen. In 1. Korinther 14,19 und anderen Stellen werden auch die Zusammenkünfte der Versammlung so bezeichnet. Das Wort „Gemeinde“ kann diese Bedeutungen nicht wiedergeben, und das Wort „Kirche“ hat zu stark die Bedeutung einer organisierten Institution angenommen. Daher verwenden wir weiterhin die wörtliche Übersetzung „Versammlung“ mit den erwähnten Bedeutungen.",
+    "patterns": []
+  },
+  {
+    "lemma": "versuchen",
+    "mark": false,
+    "display": "versuchen",
+    "info": "hebr. nassa, griech. peirazo",
+    "text": "Die Bedeutung kann entsprechend dem jeweiligen Zusammenhang im positiven Sinn „prüfen, auf die Probe stellen“ oder im negativen Sinn „in Versuchung bringen“ sein. Das Substantiv „Versucher“ ist die Wiedergabe des Partizips Präsens von „versuchen“. In Matthäus 4,7; Lukas 4,12; 10,25; 1. Korinther 10,9a steht im Griech. die verstärkte Verbform ekpeirazo „versuchen“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Versucher",
+    "mark": false,
+    "display": "Versucher",
+    "info": "",
+    "text": "➡ versuchen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Versuchung",
+    "mark": false,
+    "display": "Versuchung",
+    "info": "hebr. massa, griech. peirasmos",
+    "text": "Die Bedeutung kann entsprechend dem jeweiligen Zusammenhang im positiven Sinn „Prüfung, Erprobung“ oder im negativen Sinn „Versuchung“ sein.",
+    "patterns": []
+  },
+  {
+    "lemma": "vertilgen",
+    "mark": false,
+    "display": "vertilgen",
+    "info": "",
+    "text": "➡ verbannen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Vertilgung",
+    "mark": false,
+    "display": "Vertilgung",
+    "info": "",
+    "text": "➡ verbannen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Verwahrung",
+    "mark": false,
+    "display": "Verwahrung",
+    "info": "",
+    "text": "➡ Dienst.",
+    "patterns": []
+  },
+  {
+    "lemma": "Vierfürst",
+    "mark": true,
+    "display": "Vierfürst",
+    "info": "griech. tetraarches, tetraarchon",
+    "text": "Titel der von Rom abhängigen Herrscher kleinerer Gebiete; eigentlich Bezeichnung für den Statthalter eines viergeteilten Landes.",
+    "patterns": [
+      "Vierfürst",
+      "Vierfürsten"
+    ]
+  },
+  {
+    "lemma": "voll",
+    "mark": false,
+    "display": "voll",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": []
+  },
+  {
+    "lemma": "vollkommen",
+    "mark": false,
+    "display": "vollkommen",
+    "info": "hebr. tam, tamim, tom, tumma",
+    "text": "eigentlich „ganz, vollständig“, entsprechend dem jeweiligen Zusammenhang auch „unsträflich, untadelig, unverletzt, unversehrt, voll“; in substantivischer Form „Einfalt, Lauterkeit, ohne Fehl, Unsträflichkeit, Vollkommenheit, Vollkraft, Vollmaß“.",
+    "patterns": []
+  },
+  {
+    "lemma": "Vollkommenheit",
+    "mark": false,
+    "display": "Vollkommenheit",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Vollkraft",
+    "mark": true,
+    "display": "Vollkraft",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": [
+      "Vollkraft"
+    ]
+  },
+  {
+    "lemma": "Vollmacht",
+    "mark": false,
+    "display": "Vollmacht",
+    "info": "",
+    "text": "➡ Gewalt.",
+    "patterns": []
+  },
+  {
+    "lemma": "Vollmaß",
+    "mark": true,
+    "display": "Vollmaß",
+    "info": "",
+    "text": "➡ vollkommen.",
+    "patterns": [
+      "Vollmaß"
+    ]
+  },
+  {
+    "lemma": "Vorsänger",
+    "mark": true,
+    "display": "Vorsänger",
+    "info": "hebr. menazeach",
+    "text": "in den Überschriften der Psalmen häufig vorkommendes Wort, das vielleicht auch „Musik-“ oder „Chorleiter“ bedeuten kann.",
+    "patterns": [
+      "Vorsänger",
+      "Vorsängers"
+    ]
+  },
+  {
+    "lemma": "Vorschrift",
+    "mark": false,
+    "display": "Vorschrift",
+    "info": "",
+    "text": "➡ Dienst.",
+    "patterns": []
+  },
+  {
+    "lemma": "Waage",
+    "mark": false,
+    "display": "Waage",
+    "info": "",
+    "text": "➡ Joch.",
+    "patterns": []
+  },
+  {
+    "lemma": "waagerecht",
+    "mark": false,
+    "display": "waagerecht",
+    "info": "",
+    "text": "➡ gerade.",
+    "patterns": []
+  },
+  {
+    "lemma": "Wache",
+    "mark": false,
+    "display": "Wache, Wachtposten",
+    "info": "",
+    "text": "➡ Dienst.",
+    "patterns": []
+  },
+  {
+    "lemma": "Warte",
+    "mark": false,
+    "display": "Warte",
+    "info": "",
+    "text": "➡ Dienst.",
+    "patterns": []
+  },
+  {
+    "lemma": "Wasserbach",
+    "mark": false,
+    "display": "Wasserbach",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": []
+  },
+  {
+    "lemma": "Webopfer",
+    "mark": false,
+    "display": "Webopfer",
+    "info": "hebr. tenupha",
+    "text": "eigentlich „Schwingung“, d.h. ein Opfer, das hin und her bewegt und dadurch Gott geweiht wurde.",
+    "patterns": []
+  },
+  {
+    "lemma": "Weidenbach",
+    "mark": false,
+    "display": "Weidenbach",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": []
+  },
+  {
+    "lemma": "Wildbach",
+    "mark": false,
+    "display": "Wildbach",
+    "info": "",
+    "text": "➡ Tal.",
+    "patterns": []
+  },
+  {
+    "lemma": "worfeln",
+    "mark": false,
+    "display": "worfeln",
+    "info": "",
+    "text": "das Reinigen des ausgedroschenen Getreides von Spreu und Staub mit Hilfe einer Schaufel (Worfschaufel), mit der es gegen den Wind geworfen wurde.",
+    "patterns": []
+  },
+  {
+    "lemma": "zerstören",
+    "mark": false,
+    "display": "zerstören",
+    "info": "",
+    "text": "➡ verbannen.",
+    "patterns": []
+  },
+  {
+    "lemma": "Zöllner",
+    "mark": true,
+    "display": "Zöllner",
+    "info": "griech. telones",
+    "text": "Zolleinnehmer, die die Erhebung von Zöllen vom römischen Staat gepachtet hatten. Aufgrund der unter ihnen weit verbreiteten Habsucht waren sie bei der jüdischen Bevölkerung verhasst.",
+    "patterns": [
+      "Zöllner",
+      "Zöllnern",
+      "Zöllners"
+    ]
+  },
+  {
+    "lemma": "zureden",
+    "mark": false,
+    "display": "zureden",
+    "info": "",
+    "text": "➡ ermahnen.",
+    "patterns": []
+  }
+]

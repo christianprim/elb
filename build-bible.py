@@ -18,6 +18,21 @@ NT_DIR = BUILD_DIR / "nt"
 BIBEL_JSON = BUILD_DIR / "bibel.json"
 TOC_JSON = Path("toc.json")
 COLBREAKS_JSON = Path("colbreaks.json")
+GLOSSAR_JSON = Path("glossar.json")
+
+PSALM_BOOKS = {
+    1: "Erstes Buch",
+    42: "Zweites Buch",
+    73: "Drittes Buch",
+    90: "Viertes Buch",
+    107: "Fünftes Buch",
+}
+
+PSALM_SEP_VERSES = {
+    (41, 14),
+    (89, 53),
+    (106, 48),
+}
 
 # Reihenfolge der Dateien (wie bisher)
 AT_STEMS = [
@@ -60,7 +75,7 @@ BOOK_NAMES = {
     "Neh": {"title": "Nehemia", "abbr": "Neh"},
     "Est": {"title": "Esther", "abbr": "Est"},
     "Hiob": {"title": "Das Buch Hiob", "abbr": "Hiob"},
-    "Ps": {"title": "Die Psalmen", "abbr": "Ps"},
+    "Ps": {"title": "Die Psalmen°", "abbr": "Ps"},
     "Spr": {"title": "Die Sprüche", "abbr": "Spr"},
     "Pred": {"title": "Der Prediger", "abbr": "Pred"},
     "Hld": {"title": "Das Lied der Lieder / Das Hohelied", "abbr": "Hld"},
@@ -213,10 +228,32 @@ def convert_verse_html(raw_html: str) -> tuple[str, bool]:
     text = re.sub(r"([.!?:;])([A-ZÄÖÜ])", r"\1 \2", text)
     return text, ends_with_br
 
+
+def _strip_footnotes(s: str) -> str:
+    """Ersetzt alle #footnote[...] (auch mit verschachtelten [...]) durch '1'."""
+    out = []
+    i = 0
+    while i < len(s):
+        if s.startswith("#footnote[", i):
+            depth = 1
+            j = i + len("#footnote[")
+            while j < len(s) and depth > 0:
+                if s[j] == "[":
+                    depth += 1
+                elif s[j] == "]":
+                    depth -= 1
+                j += 1
+            out.append("1")
+            i = j
+        else:
+            out.append(s[i])
+            i += 1
+    return "".join(out)
+    
+
 def _visible_text_for_measure(token: str) -> str:
     """Entfernt Typst-Markup für eine realistische Breitenmessung."""
-    # #footnote[...] -> Platzhalter für hochgestellte Zahl (ca. 1 Ziffer)
-    t = re.sub(r"#footnote\[[^\]]*\]", "1", token)
+    t = _strip_footnotes(token)
     # #smallcaps[Herr] -> "Herr" (etwas breiter als normal, daher großzügig)
     t = re.sub(r"#smallcaps\[([^\]]*)\]", lambda m: m.group(1).upper(), t)
     # #text(size: 6pt)[...] -> Text behalten
@@ -231,6 +268,8 @@ def _visible_text_for_measure(token: str) -> str:
 
 def _measure_pt(text: str) -> float:
     """Gibt die geschätzte Breite in typografischen Punkten (pt) bei 8pt zurück."""
+    text = _strip_footnotes(text)
+    
     # Teile in normales Markup und #text(size: 6pt)[...] aufteilen
     parts = re.split(r"(#text\(size:\s*6pt\)\[[^\]]*\])", text)
     total = 0.0
@@ -253,38 +292,93 @@ def split_first_two_lines(
     """
     Teilt den Anfangstext eines zweistelligen Kapitels exakt nach 2 Zeilen
     an einer Wortgrenze (außerhalb von [...]), gemessen mit Pillow.
+    Berücksichtigt auch einen frühen Absatzumbruch (\\n\\n) innerhalb von Zeile 1.
     """
-    # Sonderfall: Wenn innerhalb der ersten Zeilen bereits ein Absatzumbruch (\n\n)
-    # kommt (z. B. 2. Mo 20,1 -> #vp() in Vers 2), genau dort sauber trennen!
-    para_break = text.find("\n\n")
-    if para_break != -1 and para_break < 120:
-        first = text[:para_break].rstrip()
-        rest = text[para_break + 2:].lstrip()
-        return first, rest
-    # 1 cm = 28.3465 pt
     max_line_pt = (col_width_cm * 28.3465) - indent_pt
 
-    # Text in Tokens (Wörter) aufteilen, ohne [...] (z. B. #footnote[...]) zu zerreißen
-    tokens = []
-    bracket_depth = 0
-    paren_depth = 0
-    start = 0
-    for i, ch in enumerate(text):
-        if ch == "[":
-            bracket_depth += 1
-        elif ch == "]" and bracket_depth > 0:
-            bracket_depth -= 1
-        elif ch == "(":
-            paren_depth += 1
-        elif ch == ")" and paren_depth > 0:
-            paren_depth -= 1
-        elif ch == " " and bracket_depth == 0 and paren_depth == 0:
-            if i > start:
-                tokens.append(text[start:i])
-            start = i + 1
-    if start < len(text):
-        tokens.append(text[start:])
+    # Frühen Absatzumbruch (z. B. Hiob 36,1 -> 36,2) als harten Umbruch nach Zeile 1 behandeln,
+    # anstatt die 2. Zeile ungeschützt in `rest` zu schieben.
+    para_break = text.find("\n\n")
+    has_early_para = para_break != -1 and para_break < 120
 
+    def _tokenize(s: str) -> list[str]:
+        tokens = []
+        bracket_depth = 0
+        paren_depth = 0
+        start = 0
+        for i, ch in enumerate(s):
+            if ch == "[":
+                bracket_depth += 1
+            elif ch == "]" and bracket_depth > 0:
+                bracket_depth -= 1
+            elif ch == "(":
+                paren_depth += 1
+            elif ch == ")" and paren_depth > 0:
+                paren_depth -= 1
+            elif ch == " " and bracket_depth == 0 and paren_depth == 0:
+                if i > start:
+                    tokens.append(s[start:i])
+                start = i + 1
+        if start < len(s):
+            tokens.append(s[start:])
+        return tokens
+
+    space_pt = _measure_pt(" ")
+    hyphen_w = _measure_pt("-")
+
+    # Sonderfall: Absatzumbruch nach Zeile 1 -> genau die 1. Zeile von Absatz 2 mit in `first` nehmen
+    if has_early_para:
+        part1 = text[:para_break].rstrip()
+        part2 = text[para_break + 2:].lstrip()
+
+        # Prüfen, ob part1 selbst schon mehr als 1 Zeile benötigt
+        tokens1 = _tokenize(part1)
+        w1 = indent_pt  # Zeile 1 hat #h(0.9em)
+        part1_lines = 1
+        for tok in tokens1:
+            w = _measure_pt(tok)
+            needed = w if w1 == indent_pt else space_pt + w
+            if w1 + needed <= max_line_pt:
+                w1 += needed
+            else:
+                part1_lines += 1
+                w1 = w
+                if part1_lines >= 2:
+                    break
+
+        # part1 füllt bereits die 2 Zeilen neben der Kapitelzahl (z. B. Hiob 18)
+        if part1_lines >= 2:
+            return part1, part2
+
+        # part1 passt in 1 Zeile -> genau 1 Zeile aus part2 mit in `first` nehmen
+        tokens2 = _tokenize(part2)
+        cur_width = 0.0
+        split_idx = None
+        for idx, tok in enumerate(tokens2):
+            w = _measure_pt(tok)
+            needed = w #if cur_width == indent_pt else space_pt + w
+            if cur_width + needed <= max_line_pt:
+                cur_width += needed
+            else:
+                if "[" not in tok and "#" not in tok and "\\" not in tok and "|" not in tok:
+                    for left, right in HYPHENATOR.iterate(tok):
+                        part_w = _measure_pt(left) + hyphen_w
+                        part_needed = part_w if cur_width == 0.0 else space_pt + part_w
+                        if cur_width + part_needed <= max_line_pt:
+                            first = f"{part1}\n\n" + " ".join(tokens2[:idx] + [left + "-"]).rstrip()
+                            rest = " ".join([right] + tokens2[idx + 1:]).lstrip()
+                            return first, rest
+                split_idx = idx
+                break
+
+        if split_idx is None:
+            return text, ""
+        first = f"{part1}\n\n" + " ".join(tokens2[:split_idx]).rstrip()
+        rest = " ".join(tokens2[split_idx:]).lstrip()
+        return first, rest
+    
+    tokens = _tokenize(text)
+    
     if not tokens:
         return text, ""
 
@@ -371,6 +465,115 @@ def load_colbreaks() -> dict[tuple[str, int, int], list[dict]]:
         by_verse.setdefault(key, []).append(entry)
     return by_verse
 
+
+def _parse_verse_ref(ref: str) -> tuple[str, int, int] | None:
+    """Parst z. B. '1. Mo 4,9' oder 'Mt 4,9' -> ('1.Mo', 4, 9)."""
+    ref = ref.strip()
+    if not ref:
+        return None
+    # Erkennt optional führende Zahl mit Punkt ("1. Mo"), Buchnamen, Kapitel, Vers
+    m = re.fullmatch(r"((?:\d\.\s*)?[A-Za-zÄÖÜäöü]+)\s+(\d+)[,:](\d+)", ref)
+    if not m:
+        print(f"  [WARNUNG] Konnte Versreferenz nicht parsen: {ref!r}")
+        return None
+    book = m.group(1).replace(" ", "")
+    return (book, int(m.group(2)), int(m.group(3)))
+
+
+def _parse_verse_list(raw) -> set[tuple[str, int, int]] | None:
+    """Akzeptiert String ('Mt 4,9; Lk 4,7') oder Liste (['Mt 4,9', 'Lk 4,7'])."""
+    if not raw:
+        return None
+    items = raw.split(";") if isinstance(raw, str) else raw
+    result = set()
+    for item in items:
+        parsed = _parse_verse_ref(str(item))
+        if parsed:
+            result.add(parsed)
+    return result
+
+
+def load_glossar_rules() -> list[dict]:
+    """Lädt alle Einträge aus glossar.json mit mark=true als einzelne Regeln."""
+    if not GLOSSAR_JSON.exists():
+        return []
+    entries = json.loads(GLOSSAR_JSON.read_text(encoding="utf-8"))
+    rules = []
+    for entry in entries:
+        if not entry.get("mark") or not entry.get("patterns"):
+            continue
+
+        is_regex = bool(entry.get("regex", False))
+        if is_regex:
+            # Echte Regex-Patterns einzeln kompilieren (z. B. für getrennte Verben)
+            compiled = [re.compile(p) for p in entry["patterns"]]
+        else:
+            # Standardfall: Wortliste wie bisher, längere zuerst
+            unique_words = sorted(set(entry["patterns"]), key=len, reverse=True)
+            pattern = "|".join(re.escape(w) for w in unique_words)
+            compiled = [re.compile(rf"\b({pattern})\b")]
+
+        rules.append({
+            "regexes": compiled,
+            "is_regex": is_regex,
+            "include": _parse_verse_list(entry.get("include_verses")),
+            "exclude": _parse_verse_list(entry.get("exclude_verses")),
+        })
+    return rules
+
+
+def _mark_word(word: str) -> str:
+    """Hängt untrennbar '°' an, falls es noch nicht da steht."""
+    return word if word.endswith("\u2060°") else f"{word}\u2060°"
+
+
+def apply_glossar_marks(
+    text: str,
+    glossar_rules: list[dict],
+    verse_key: tuple[str, int, int],
+) -> str:
+    """Hängt an Glossarbegriffe untrennbar '°' an, passend zur Versreferenz."""
+    if not glossar_rules:
+        return text
+
+    # Typst-Befehle schützen, damit in Fußnoten etc. nichts markiert wird
+    tokens = []
+
+    def stash(match):
+        idx = len(tokens)
+        tokens.append(match.group(0))
+        return f"\x00GL{idx}\x00"
+
+    protected = re.sub(
+        r"#(?:footnote|smallcaps|emph)\[[^\]]*\]|#text\([^)]*\)\[[^\]]*\]",
+        stash,
+        text,
+    )
+
+    for rule in glossar_rules:
+        if rule["include"] is not None and verse_key not in rule["include"]:
+            continue
+        if rule["exclude"] is not None and verse_key in rule["exclude"]:
+            continue
+
+        for rx in rule["regexes"]:
+            def repl(m, s=protected):
+                # Bei getrenntem Verb: 2 Gruppen -> (alles bis zum 'an')(an)
+                if m.lastindex == 2:
+                    return f"{m.group(1)}{_mark_word(m.group(2))}"
+                # Normaler Treffer (ohne Gruppen oder mit 1 Gruppe)
+                if s[m.end():m.end() + 2] == "\u2060°":
+                    return m.group(0)
+                return f"{m.group(0)}\u2060°"
+
+            protected = rx.sub(repl, protected)
+
+    for idx, expr in enumerate(tokens):
+        protected = protected.replace(f"\x00GL{idx}\x00", expr)
+
+    return protected
+    
+    
 def load_libertinus_font(size_pt: float = 8.0) -> ImageFont.FreeTypeFont:
     """Lädt Libertinus Serif Regular für exakte Breitenmessungen in Typst-Punkten (pt)."""
     # Gängige Namen/Pfade (Linux, macOS, Windows, lokaler fonts-Ordner)
@@ -414,6 +617,7 @@ def convert_json_to_typst(json_path: Path) -> None:
     NT_DIR.mkdir(parents=True, exist_ok=True)
 
     colbreaks = load_colbreaks()
+    glossar_rules = load_glossar_rules()
     
     data = json.loads(json_path.read_text(encoding="utf-8"))
     data.sort(key=lambda x: (int(x["book_no"]), int(
@@ -446,7 +650,7 @@ def convert_json_to_typst(json_path: Path) -> None:
         is_single_chapter = stem in SINGLE_CHAPTER_BOOKS
 
         lines = [
-            '#import "../../elberfelder.typ": book, kap, psalm, verse, vp, sep, cb',
+            '#import "../../elberfelder.typ": book, kap, psalm, psalmbook, verse, vp, sep, cb',
             "",
             f'#book("{title}", header-title: "{header_title}", abbr: "{abbr}")',
             "",
@@ -460,6 +664,7 @@ def convert_json_to_typst(json_path: Path) -> None:
             for idx, item in enumerate(chap_items):
                 v_no = int(item["verse_no"])
                 text, ends_with_br = convert_verse_html(item["text"])
+                text = apply_glossar_marks(text, glossar_rules, (stem, c_no, v_no))
 
                 # Manuelle Spaltenumbrüche aus colbreaks.json anwenden
                 prefix_colbreak = ""
@@ -493,11 +698,13 @@ def convert_json_to_typst(json_path: Path) -> None:
                         chap_parts.append(f"{prefix_colbreak}{text}")
                 else:
                     is_gap = v_no != prev_verse_no + 1
-                    is_ps119_stanza = is_psalm and c_no == 119 and (
-                        v_no - 1) % 8 == 0
+                    is_psalm_sep = is_psalm and (
+                        (c_no == 119 and (v_no - 1) % 8 == 0)
+                        or (c_no, v_no) in PSALM_SEP_VERSES
+                    )
 
-                    if is_ps119_stanza:
-                        # Psalm 119: nach jeweils 8 Versen -> #sep() + #vp()
+                    if is_psalm_sep:
+                        # Psalm 119 (alle 8 Verse) sowie Doxologien -> #sep() + #vp()
                         chap_parts.append(
                             f"\n\n#sep()\n{prefix_colbreak}#vp(num: {v_no}) {text}")
                     elif next_is_paragraph or is_gap:
@@ -520,16 +727,19 @@ def convert_json_to_typst(json_path: Path) -> None:
 
             chap_body = "".join(chap_parts).strip()
             if is_psalm:
-                lines.append(f"{chap_prefix}#psalm({c_no})")
+                if c_no in PSALM_BOOKS:
+                    lines.append(f'{chap_prefix}#psalmbook("{PSALM_BOOKS[c_no]}")')
+                    lines.append(f"#psalm({c_no})")
+                else:
+                    lines.append(f"{chap_prefix}#psalm({c_no})")
                 lines.append(chap_body)
             elif is_single_chapter:
                 lines.append(f"{chap_prefix}{chap_body}")
             elif c_no >= 10:
                 first, rest = split_first_two_lines(chap_body)
                 if rest:
-                    para_break = chap_body.find("\n\n")
-                    is_para_split = para_break != -1 and para_break < 120
-                    opt = ", justify-last: false" if is_para_split else ""
+                    is_para_end = rest.lstrip().startswith("#vp(")
+                    opt = ", justify-last: false" if is_para_end else ""
                     lines.append(f"{chap_prefix}#kap({c_no}, rest: [{rest}]{opt})[{first}]")
                 else:
                     lines.append(f"{chap_prefix}#kap({c_no})[{chap_body}]")
@@ -649,7 +859,7 @@ def main():
         n_pages = compile_book(
             path, out_pdf, start_page=current_page, title=title)
         toc_entries.append({"level": 2, "testament": "AT",
-                           "title": title, "abbr": abbr, "page": current_page})
+                           "title": title.replace("\u2060°", "").replace("°", ""), "abbr": abbr, "page": current_page})
         at_pdfs.append((title, out_pdf))
         current_page += n_pages
 
@@ -724,7 +934,7 @@ def main():
     for title, pdf_path in at_pdfs:
         idx = len(writer.pages)
         writer.append(str(pdf_path))
-        writer.add_outline_item(title=title, page_number=idx, parent=at_outline)
+        writer.add_outline_item(title=title.replace("\u2060°", "").replace("°", ""), page_number=idx, parent=at_outline)
 
     nt_idx = len(writer.pages)
     nt_outline = writer.add_outline_item(title="Neues Testament", page_number=nt_idx)

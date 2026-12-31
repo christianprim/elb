@@ -54,6 +54,45 @@
   }
 )[
   #align(center)[
+    #block(below: 1.2em, above: 0.5em)[
+      #text(font: "Libertinus Serif", size: 12pt, weight: "bold")[
+        #heading(level: 2, outlined: false, bookmarked: false)[Worterklärungen]
+        #context [#metadata((title: "Worterklärungen", page: here().page())) <anhang-entry>]
+      ]
+    ]
+  ]
+
+  #set text(font: "Libertinus Serif", size: 8pt)
+  #set par(leading: 0.4em, spacing: 0.55em, justify: true)
+
+  #let glossar-data = json("glossar.json")
+
+  #for entry in glossar-data [
+    #block(breakable: true, below: 0.55em)[
+      #{
+        let deg = if entry.mark [#sym.space.thin°] else []
+        // In Segmente aus Wort / Trennzeichen zerlegen
+        let tokens = entry.display.matches(regex("[^ ,;]+|[ ,;]+"))
+        for t in tokens {
+          let s = t.text
+          if s == "Plural" {
+            [Plural]
+          } else if s.match(regex("^[ ,;]+$")) != none {
+            // Leerzeichen und Kommas normal ausgeben
+            emph(s)
+          } else {
+            // Wort kursiv + aufrechtes Gradzeichen (außerhalb von emph)
+            emph(s) + deg
+          }
+        }
+      }#if entry.info != "" [ \[#entry.info\]:] else [#emph[:]] #entry.text.replace("➡", "→")
+      #v(1em)
+    ]
+  ]
+  
+  #pagebreak()
+  
+  #align(center)[
     #block(below: 1em, above: 0.5em)[
       #text(font: "Libertinus Serif", size: 12pt, weight: "bold")[
         #heading(level: 2, outlined: false, bookmarked: false)[Münzen, Gewichte, Maße]
@@ -62,10 +101,6 @@
     ]
   ]
   
-  #set text(font: "Libertinus Serif", size: 8pt)
-  #set par(leading: 0.4em, spacing: 0.8em, justify: true)
-  
- 
   Da es im Altertum in den verschiedenen Ländern und Epochen keine einheitlichen Münz- und Maßsysteme gab, ist es nicht einfach, die genauen Werte und Maße festzustellen.  
 
   #v(.75em)
