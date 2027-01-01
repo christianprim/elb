@@ -780,11 +780,12 @@
   },
   {
     "lemma": "Inneres",
-    "mark": false,
+    "mark": true,
     "display": "Inneres",
     "info": "",
     "text": "➡ Busen.",
-    "patterns": []
+    "patterns": ["Innern", "Inneres"],
+    "include_verses": "Hiob 19,27; Ps 35,13; Ps 79,12; Ps 89,51; Pred 7,9"
   },
   {
     "lemma": "Jah",
@@ -849,35 +850,45 @@
   },
   {
     "lemma": "Kind",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "Kind",
     "info": "griech. paidion",
     "text": "bezeichnet sowohl konkret als auch im übertragenen Sinn ein kleines Kind (im Griech. Verkleinerungsform von pais „Knabe, Kind, Knecht“).",
-    "patterns": []
+    "patterns": [
+      "\\bKind(?:es|s|e|er|ern)?\\b"
+    ],
+    "include_verses": "Mt 2,8; Mt 2,9; Mt 2,11; Mt 2,13; Mt 2,14; Mt 2,20; Mt 2,21; Mt 11,16; Mt 14,21; Mt 15,38; Mt 18,2; Mt 18,3; Mt 18,4; Mt 18,5; Mt 19,13; Mt 19,14; Mk 5,39; Mk 5,40; Mk 5,41; Mk 7,28; Mk 7,30; Mk 9,24; Mk 9,36; Mk 9,37; Mk 10,13; Mk 10,14; Mk 10,15; Lk 1,59; Lk 1,66; Lk 1,76; Lk 1,80; Lk 2,17; Lk 2,27; Lk 2,40; Lk 7,32; Lk 9,47; Lk 9,48; Lk 11,7; Lk 18,16; Lk 18,17; Joh 4,49; Joh 16,21; Joh 21,5; 1. Kor 14,20; Heb 2,13; Heb 2,14; Heb 11,23; 1. Joh 2,14; 1. Joh 2,18"
   },
   {
     "lemma": "Kluft",
-    "mark": false,
+    "mark": true,
     "display": "Kluft",
     "info": "",
     "text": "➡ Tal.",
-    "patterns": []
+    "patterns": ["Klüften"],
+    "include_verses": "Hiob 30,6"
   },
   {
     "lemma": "Knecht",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "Knecht",
     "info": "griech. doulos",
     "text": "Leibeigener, Diener, auch übersetzt mit „Sklave“. Dagegen bedeutet „Knecht“ [griech. pais] ohne Kennzeichnung eigentlich „Knabe“.",
-    "patterns": []
+    "patterns": [
+      "\\bKnecht(?:es|s|e|en)?\\b"
+    ],
+    "include_verses": "Mt 8,9; Mt 10,24; Mt 10,25; Mt 13,27; Mt 13,28; Mt 18,23; Mt 18,26; Mt 18,27; Mt 18,28; Mt 18,32; Mt 20,27; Mt 21,34; Mt 21,35; Mt 21,36; Mt 22,3; Mt 22,4; Mt 22,6; Mt 22,8; Mt 22,10; Mt 24,45; Mt 24,46; Mt 24,48; Mt 24,50; Mt 25,14; Mt 25,19; Mt 25,21; Mt 25,23; Mt 25,26; Mt 25,30; Mt 26,51; Mk 10,44; Mk 12,2; Mk 12,4; Mk 13,34; Mk 14,47; Lk 2,29; Lk 7,2; Lk 7,3; Lk 7,8; Lk 7,10; Lk 12,37; Lk 12,43; Lk 12,45; Lk 12,46; Lk 12,47; Lk 14,17; Lk 14,21; Lk 14,22; Lk 14,23; Lk 15,22; Lk 17,7; Lk 17,9; Lk 17,10; Lk 19,13; Lk 19,15; Lk 19,17; Lk 19,22; Lk 20,10; Lk 20,11; Lk 22,50; Joh 4,51; Joh 8,34; Joh 8,35; Joh 13,16; Joh 15,15; Joh 15,20; Joh 18,10; Joh 18,18; Joh 18,26; Apg 2,18; Apg 4,29; Apg 16,17; Röm 1,1; 2. Kor 4,5; Gal 1,10; Gal 4,1; Gal 4,7; Eph 6,5; Eph 6,6; Phil 1,1; Kol 3,22; Kol 4,1; Kol 4,12; 1. Tim 6,1; 2. Tim 2,24; Tit 1,1; Tit 2,9; Jak 1,1; 1. Pet 2,16; 2. Pet 1,1; Jud 1,1; Off 1,1; Off 2,20; Off 6,15; Off 7,3; Off 10,7; Off 11,18; Off 13,16; Off 15,3; Off 19,2; Off 19,5; Off 22,3; Off 22,6"
   },
   {
     "lemma": "Lauterkeit",
-    "mark": false,
+    "mark": true,
     "display": "Lauterkeit",
     "info": "",
     "text": "➡ vollkommen.",
-    "patterns": []
+    "patterns": ["Lauterkeit"],
+    "include_verses": "Ri 9,16; Ri 9,19; Ps 15,2; Ps 84,12; Spr 11,20"
   },
   {
     "lemma": "Leviatan",
@@ -897,11 +908,12 @@
   },
   {
     "lemma": "Macht",
-    "mark": false,
+    "mark": true,
     "display": "Macht",
     "info": "",
     "text": "➡ Gewalt.",
-    "patterns": []
+    "patterns": ["Macht"],
+    "include_verses": "Röm 9,21; 1. Kor 11,10"
   },
   {
     "lemma": "Mammon",
@@ -950,7 +962,8 @@
     "patterns": [
       "Myriade",
       "Myriaden"
-    ]
+    ],
+    "include_verses": "Heb 12,22"
   },
   {
     "lemma": "Nachkomme",
@@ -962,7 +975,8 @@
       "Nachkomme",
       "Nachkommen",
       "Nachkommenschaft"
-    ]
+    ],
+    "exclude_verses": "1. Mo 48,6; Hiob 18,19; Jes 14,22; Dan 11,4"
   },
   {
     "lemma": "Nationen",
@@ -990,43 +1004,47 @@
   },
   {
     "lemma": "Niederung",
-    "mark": false,
+    "mark": true,
     "display": "Niederung",
     "info": "hebr. schephela",
     "text": "der Küstenstrich zwischen Japho (im NT Joppe, heute Jaffa) und Gaza.",
-    "patterns": []
+    "patterns": ["Niederung"]
   },
   {
     "lemma": "niederwerfen",
-    "mark": false,
-    "display": "niederwerfen, sich",
-    "info": "",
+    "mark": true,
+    "display": "niederwerfen",
+    "info": "sich",
     "text": "➡ anbeten.",
-    "patterns": []
+    "patterns": ["nieder", "niederwerfen"],
+    "include_verses": "Mt 8,2; Mt 9,18; Mt 14,33; Mt 15,25; Mt 20,20; Mt 28,17; Mk 5,6; Lk 24,52; Joh 9,38; Off 3,9"
   },
   {
     "lemma": "Oberster",
-    "mark": false,
+    "mark": true,
     "display": "Oberster",
     "info": "griech. chiliarchos",
     "text": "Anführer einer Tausendschaft Soldaten; Befehlshaber einer Kohorte (➡ Schar).",
-    "patterns": []
+    "patterns": ["Oberste", "Obersten"],
+    "include_verses": "Mk 6,21; Joh 18,12; Apg 21,31; Apg 21,32; Apg 21,33; Apg 21,37; Apg 22,24; Apg 22,26; Apg 22,27; Apg 22,28; Apg 22,29; Apg 23,10; Apg 23,15; Apg 23,17; Apg 23,18; Apg 23,19; Apg 23,22; Apg 24,7; Apg 24,22; Apg 25,23; Off 6,15; Off 19,18"
   },
   {
     "lemma": "Obrigkeit",
-    "mark": false,
+    "mark": true,
     "display": "Obrigkeit",
     "info": "",
     "text": "➡ Gewalt.",
-    "patterns": []
+    "patterns": ["Obrigkeit"],
+    "include_verses": "Röm 13,1; Röm 13,2; Röm 13,3"
   },
   {
     "lemma": "Paar",
-    "mark": false,
+    "mark": true,
     "display": "Paar",
     "info": "",
     "text": "➡ Joch.",
-    "patterns": []
+    "patterns": ["Paar", "Paare"],
+    "include_verses": "Ri 19,3; Ri 19,10; 2. Sam 16,1; Jes 21,7; Jes 21,9; Lk 2,24"
   },
   {
     "lemma": "Paradies",
@@ -1062,11 +1080,12 @@
   },
   {
     "lemma": "Probe",
-    "mark": false,
+    "mark": true,
     "display": "Probe",
     "info": "",
     "text": "in der Fügung „auf die Probe stellen“: ➡ versuchen.",
-    "patterns": []
+    "patterns": ["Probe"],
+    "include_verses": "1. Kön 10,1; 2. Chr 9,1"
   },
   {
     "lemma": "Prokonsul",
@@ -1086,11 +1105,15 @@
   },
   {
     "lemma": "prüfen",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "prüfen, Prüfung",
     "info": "",
     "text": "➡ versuchen, Versuchung.",
-    "patterns": []
+    "patterns": [
+      "\\b(?:[pP]rüf(?:e|st|t|en|te|ten|test|tet)|geprüft(?:e|en|er|es|em)?|Prüfung(?:en)?)\\b"
+    ],
+    "include_verses": "1. Mo 22,1; 2. Mo 15,25; 2. Mo 16,4; 2. Mo 20,20; 5. Mo 8,2; 5. Mo 8,16; 5. Mo 13,4; Ri 2,22; Ri 3,1; Ri 3,4; 2. Chr 32,31; Ps 26,2; Pred 2,1; Pred 7,23; Joh 6,6; 2. Kor 13,5; Heb 11,17; Off 2,2; Off 2,10; 5. Mo 4,34; 5. Mo 7,19; 5. Mo 29,2; Hiob 9,23; Jak 1,2; Jak 1,12; 1. Pet 4,12"
   },
   {
     "lemma": "Psalm",
@@ -1134,51 +1157,56 @@
   },
   {
     "lemma": "Recht",
-    "mark": false,
+    "mark": true,
     "display": "Recht",
     "info": "",
     "text": "➡ Gewalt.",
-    "patterns": []
+    "patterns": ["Recht", "Rechtes"],
+    "include_verses": "Mt 21,23; Mt 21,24; Mt 21,27; Mk 11,28; Mk 11,29; Mk 11,33; Lk 20,2; Lk 20,8; Joh 1,12; 1. Kor 8,9; 1. Kor 9,4; 1. Kor 9,5; 1. Kor 9,6; 1. Kor 9,12; 1. Kor 9,18; 2. Thes 3,9; Heb 13,10; Off 22,14"
   },
   {
     "lemma": "recht",
-    "mark": false,
+    "mark": true,
     "display": "recht",
     "info": "",
     "text": "➡ gerade.",
-    "patterns": []
+    "patterns": ["recht"],
+    "include_verses": "2. Mo 15,26; 5. Mo 6,18; 5. Mo 12,8; 5. Mo 12,25; 5. Mo 12,28; 5. Mo 13,19; 5. Mo 21,9; Jos 9,25; Ri 17,6; Ri 21,25; 2. Sam 19,7; 1. Kön 11,33; 1. Kön 11,38; 1. Kön 14,8; 1. Kön 15,5; 1. Kön 15,11; 1. Kön 22,43; 2. Kön 10,30; 2. Kön 12,3; 2. Kön 14,3; 2. Kön 15,3; 2. Kön 15,34; 2. Kön 16,2; 2. Kön 18,3; 2. Kön 22,2; 2. Chr 14,1; 2. Chr 20,32; 2. Chr 24,2; 2. Chr 25,2; 2. Chr 26,4; 2. Chr 27,2; 2. Chr 28,1; 2. Chr 29,2; 2. Chr 31,20; 2. Chr 34,2; Ps 107,7; Jer 26,14; Jer 34,15; Jer 40,4; Jer 40,5"
   },
   {
     "lemma": "rechtfertigen",
-    "mark": false,
+    "mark": true,
     "display": "rechtfertigen",
     "info": "griech. dikaioo",
     "text": "für gerecht erklären, als gerecht behandeln, freilassen; auch übersetzt mit „als gerecht hinstellen, freisprechen“.",
-    "patterns": []
+    "patterns": ["rechtfertige", "rechtfertigen", "rechtfertigten", "gerechtfertigt"],
+    "include_verses": "Mt 11,19; Mt 12,37; Lk 7,29; Lk 7,35; Lk 18,14; Apg 13,38; Apg 13,39; Röm 2,13; Röm 3,4; Röm 3,20; Röm 3,24; Röm 3,26; Röm 3,28; Röm 3,30; Röm 4,2; Röm 4,5; Röm 5,1; Röm 5,9; Röm 8,30; Röm 8,33; 1. Kor 4,4; 1. Kor 6,11; Gal 2,16; Gal 2,17; Gal 3,8; Gal 3,11; Gal 3,24; Gal 5,4; 1. Tim 3,16; Tit 3,7; Jak 2,21; Jak 2,24; Jak 2,25"
   },
   {
     "lemma": "rechtschaffen",
-    "mark": false,
+    "mark": true,
     "display": "rechtschaffen",
     "info": "",
     "text": "➡ gerade.",
-    "patterns": []
+    "patterns": ["rechtschaffen"],
+    "include_verses": "Hiob 1,1; Hiob 1,8; Hiob 2,3; Hiob 8,6"
   },
   {
     "lemma": "redlich",
-    "mark": false,
+    "mark": true,
     "display": "redlich",
     "info": "",
     "text": "➡ gerade.",
-    "patterns": []
+    "patterns": ["redlich", "redlichen"],
+    "include_verses": "1. Sam 29,6; 2. Kön 10,15; 2. Chr 29,34"
   },
   {
     "lemma": "Redlichkeit",
-    "mark": false,
+    "mark": true,
     "display": "Redlichkeit",
     "info": "",
     "text": "➡ vollkommen.",
-    "patterns": []
+    "patterns": ["Redlichkeit"]
   },
   {
     "lemma": "Reich",
@@ -1190,19 +1218,21 @@
   },
   {
     "lemma": "Rettung",
-    "mark": false,
+    "mark": true,
     "display": "Rettung",
     "info": "",
     "text": "➡ Errettung.",
-    "patterns": []
+    "patterns": ["Rettung"],
+    "include_verses": "Lk 1,71; Apg 7,25; Heb 11,7"
   },
   {
     "lemma": "richtig",
-    "mark": false,
+    "mark": true,
     "display": "richtig",
     "info": "",
     "text": "➡ gerade.",
-    "patterns": []
+    "patterns": ["richtig", "richtigen"],
+    "include_verses": "1. Sam 12,23; Ps 19,9; Spr 12,15"
   },
   {
     "lemma": "Rüsttag",
@@ -1223,19 +1253,16 @@
     "display": "Rutenträger",
     "info": "griech. rabdouchos",
     "text": "Gerichtsdiener oder Bote (nur in Apg 16).",
-    "patterns": [
-      "Rutenträger",
-      "Rutenträgern",
-      "Rutenträgers"
-    ]
+    "patterns": ["Rutenträger"]
   },
   {
     "lemma": "Saat",
-    "mark": false,
+    "mark": true,
     "display": "Saat, Saatkorn",
     "info": "",
     "text": "➡ Same.",
-    "patterns": []
+    "patterns": ["Saat", "Saatkorn"],
+    "include_verses": "1. Mo 8,22; 1. Mo 47,19; 1. Mo 47,23; 1. Mo 47,24; 3. Mo 26,16; 4. Mo 24,7; 5. Mo 11,10; 5. Mo 14,22; 1. Sam 8,15; 1. Kön 18,32; Hiob 39,12; Jes 23,3; Jes 30,23; Jer 35,9; Hag 2,19; Sach 8,12; Mal 2,3"
   },
   {
     "lemma": "Sabbat",
@@ -1255,7 +1282,8 @@
       "Same",
       "Samen",
       "Samens"
-    ]
+    ],
+    "include_verses": "1. Mo 1,11; 1. Mo 1,12; 1. Mo 3,15; 1. Mo 7,3; 3. Mo 11,37; 3. Mo 11,38; 3. Mo 27,30; 4. Mo 5,28; 5. Mo 22,9; 5. Mo 28,38; 2. Kön 17,20; 1. Chr 16,13; Esra 9,2; Ps 22,31; Ps 89,30; Ps 89,37; Ps 105,6; Ps 126,6; Pred 11,6; Jes 5,10; Jes 6,13; Jes 53,10; Jes 55,10; Jer 31,27; Jer 35,7; Hes 17,5; Amos 9,13; Mal 2,15; Mt 13,24; Mt 13,27; Mt 13,37; Mt 13,38; 1. Kor 15,38; Heb 11,11; 1. Joh 3,9"
   },
   {
     "lemma": "Samenkorn",
@@ -1287,19 +1315,21 @@
   },
   {
     "lemma": "Schacht",
-    "mark": false,
+    "mark": true,
     "display": "Schacht",
     "info": "",
     "text": "➡ Tal.",
-    "patterns": []
+    "patterns": ["Schacht"],
+    "include_verses": "Hiob 28,4"
   },
   {
     "lemma": "Schar",
-    "mark": false,
+    "mark": true,
     "display": "Schar",
     "info": "griech. speira",
     "text": "eine römische Kohorte (ca. 600 Soldaten), d.h. der zehnte Teil einer Legion (➡ Oberster).",
-    "patterns": []
+    "patterns": ["Schar"],
+    "include_verses": "Mt 27,27; Mk 15,16; Joh 18,3; Joh 18,12; Apg 10,1; Apg 21,31; Apg 27,1"
   },
   {
     "lemma": "Scheba",
@@ -1319,11 +1349,12 @@
   },
   {
     "lemma": "Schoß",
-    "mark": false,
+    "mark": true,
     "display": "Schoß",
     "info": "",
     "text": "➡ Busen.",
-    "patterns": []
+    "patterns": ["Schoß"],
+    "include_verses": "1. Mo 16,5; Rt 4,16; 2. Sam 12,3; 2. Sam 12,8; 1. Kön 17,19; Ps 74,11; Jes 40,11; Jes 65,6; Jes 65,7; Jer 32,18; Mich 7,5"
   },
   {
     "lemma": "Schuldopfer",
@@ -1354,11 +1385,12 @@
   },
   {
     "lemma": "Sklave",
-    "mark": false,
+    "mark": true,
     "display": "Sklave",
     "info": "",
     "text": "➡ Knecht.",
-    "patterns": []
+    "patterns": ["Sklave", "Sklaven"],
+    "include_verses": "Röm 6,16; Röm 6,17; Röm 6,19; Röm 6,20; 1. Kor 7,21; 1. Kor 7,22; 1. Kor 7,23; 1. Kor 12,13; Gal 3,28; Eph 6,8; Kol 3,11; Phlm 1,16; 2. Pet 2,19; Off 19,18"
   },
   {
     "lemma": "Speisopfer",
@@ -1370,27 +1402,30 @@
   },
   {
     "lemma": "Sprache",
-    "mark": false,
+    "mark": true,
     "display": "Sprache",
     "info": "griech. glossa",
     "text": "im Griechischen dasselbe Wort wie „Zunge“. Die Gabe des Redens in Sprachen im Neuen Testament äußerte sich in bestehenden Sprachen, die nur diejenigen verstehen konnten, die sie kannten. Ein ekstatisches, stammelndes und unverständliches „Zungenreden“ kann aus dem Neuen Testament nicht entnommen werden.",
-    "patterns": []
+    "patterns": ["Sprache", "Sprachen"],
+    "include_verses": "Mk 16,17; Apg 2,4; Apg 2,11; Apg 10,46; Apg 19,6; 1. Kor 12,10; 1. Kor 12,28; 1. Kor 12,30; 1. Kor 13,1; 1. Kor 13,8; 1. Kor 14,2; 1. Kor 14,4; 1. Kor 14,5; 1. Kor 14,6; 1. Kor 14,9; 1. Kor 14,13; 1. Kor 14,14; 1. Kor 14,18; 1. Kor 14,19; 1. Kor 14,22; 1. Kor 14,23; 1. Kor 14,26; 1. Kor 14,27; 1. Kor 14,39; Off 5,9; Off 7,9; Off 10,11; Off 11,9; Off 13,7; Off 14,6; Off 17,15"
   },
   {
     "lemma": "Steppe",
-    "mark": false,
+    "mark": true,
     "display": "Steppe",
     "info": "",
     "text": "➡ Ebene.",
-    "patterns": []
+    "patterns": ["Steppe", "Steppen"],
+    "include_verses": "Hiob 24,5; Hiob 39,6; Ps 68,5; Jes 33,9; Jes 35,1; Jes 35,6; Jes 40,3; Jes 41,19; Jes 51,3; Jer 2,6; Jer 5,6; Jer 50,12; Jer 51,43"
   },
   {
     "lemma": "Strom",
-    "mark": false,
+    "mark": true,
     "display": "Strom",
     "info": "",
     "text": "➡ Tal.",
-    "patterns": []
+    "patterns": ["Strom", "Ströme", "Strömen"],
+    "include_verses": "2. Sam 22,5; Ps 18,5; Ps 36,9; Mich 6,7"
   },
   {
     "lemma": "Stufenlied",
@@ -1430,11 +1465,15 @@
   },
   {
     "lemma": "Tal",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "Tal",
     "info": "hebr. nachal",
     "text": "Das Wort bezeichnet allgemein alle Wildbäche und Flüsse des damaligen Palästina, und zwar sowohl den Fluss selbst als auch die Schlucht oder das Tal, in dem er fließt; auch übersetzt durch „Bach“ (sowie in den Zusammensetzungen „Bachtal, Bachweide, Wasserbach, Weidenbach, Wildbach“), „Fluss“ („Flusstal“), „Kluft, Strom“ („Schwefelstrom“).",
-    "patterns": []
+    "patterns": [
+      "\\b(?:Tal(?:es|s|e)?|Täler(?:n)?)\\b"
+    ],
+    "include_verses": "1. Mo 26,17; 1. Mo 26,19; 4. Mo 13,23; 4. Mo 13,24; 4. Mo 24,6; 4. Mo 32,9; 5. Mo 1,24; 5. Mo 2,36; Ri 16,4; 1. Kön 15,13; 2. Kön 3,16; 2. Kön 3,17; 2. Kön 23,6; 2. Kön 23,12; 2. Chr 15,16; 2. Chr 20,16; 2. Chr 33,14; Neh 2,15; Hiob 21,33; Ps 104,10; Hld 6,11; Jes 7,19; Jes 57,5; Joel 4,18"
   },
   {
     "lemma": "Tarsis",
@@ -1465,11 +1504,12 @@
   },
   {
     "lemma": "Tempel",
-    "mark": false,
+    "mark": true,
     "display": "Tempel",
     "info": "griech. naos",
     "text": "das eigentliche Heiligtum; „Tempel“ [griech. hieron] ohne Kennzeichnung meint den gesamten Tempelbezirk mit allen seinen Gebäuden.",
-    "patterns": []
+    "patterns": ["Tempel", "Tempeln", "Tempels"],
+    "include_verses": "Mt 23,16; Mt 23,17; Mt 23,21; Mt 23,35; Mt 26,61; Mt 27,5; Mt 27,40; Mt 27,51; Mk 14,58; Mk 15,29; Mk 15,38; Lk 1,9; Lk 1,21; Lk 1,22; Lk 23,45; Joh 2,19; Joh 2,20; Joh 2,21; Apg 17,24; Apg 19,24; 1. Kor 3,16; 1. Kor 3,17; 1. Kor 6,19; 2. Kor 6,16; Eph 2,21; 2. Thes 2,4; Off 3,12; Off 7,15; Off 11,1; Off 11,2; Off 11,19; Off 14,15; Off 14,17; Off 15,5; Off 15,6; Off 15,8; Off 16,1; Off 16,17; Off 21,22"
   },
   {
     "lemma": "Teraphim",
@@ -1489,35 +1529,42 @@
   },
   {
     "lemma": "treu",
-    "mark": false,
+    "mark": true,
     "display": "treu",
     "info": "",
     "text": "➡ Dienst.",
-    "patterns": []
+    "patterns": ["treu"],
+    "include_verses": "1. Chr 12,30"
   },
   {
     "lemma": "Trost",
-    "mark": false,
+    "mark": true,
     "display": "Trost",
     "info": "",
     "text": "➡ Ermahnung.",
-    "patterns": []
+    "patterns": ["Trost", "Trostes"],
+    "include_verses": "Lk 2,25; Lk 6,24; Apg 4,36; Apg 15,31; 2. Kor 1,3; 2. Kor 1,4; 2. Kor 1,5; 2. Kor 1,6; 2. Kor 1,7; 2. Kor 7,4; 2. Kor 7,7; 2. Kor 7,13; 2. Thes 2,16; Phlm 1,7; Heb 6,18"
   },
   {
     "lemma": "trösten",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "trösten",
     "info": "",
     "text": "➡ ermahnen.",
-    "patterns": []
+    "patterns": [
+      "\\b(?:[tT]röst(?:e|est|et|en|ete|eten|etest|etet)|getröstet(?:e|en|er|es|em)?)\\b"
+    ],
+    "include_verses": "Mt 2,18; Mt 5,4; Lk 16,25; Apg 20,12; 1. Kor 14,31; 2. Kor 1,4; 2. Kor 1,6; 2. Kor 7,6; 2. Kor 7,7; 2. Kor 7,13; Eph 6,22; Kol 2,2; Kol 4,8; 1. Thes 3,2; 1. Thes 3,7; 2. Thes 2,17"
   },
   {
     "lemma": "tüchtig",
-    "mark": false,
+    "mark": true,
     "display": "tüchtig",
     "info": "",
     "text": "➡ gerade.",
-    "patterns": []
+    "patterns": ["tüchtigsten"],
+    "include_verses": "2. Kön 10,3"
   },
   {
     "lemma": "Tummim",
@@ -1529,19 +1576,21 @@
   },
   {
     "lemma": "unsträflich",
-    "mark": false,
+    "mark": true,
     "display": "unsträflich, Unsträflichkeit",
     "info": "",
     "text": "➡ vollkommen.",
-    "patterns": []
+    "patterns": ["unsträflich", "Unsträflichkeit"],
+    "include_verses": "Amos 5,10"
   },
   {
     "lemma": "untadelig",
-    "mark": false,
+    "mark": true,
     "display": "untadelig",
     "info": "",
     "text": "➡ vollkommen.",
-    "patterns": []
+    "patterns": ["untadelig"],
+    "include_verses": "Ps 119,1; Ps 119,80; Spr 28,18"
   },
   {
     "lemma": "Unterpfand",
@@ -1557,27 +1606,30 @@
   },
   {
     "lemma": "Untersatz",
-    "mark": false,
+    "mark": true,
     "display": "Untersatz",
     "info": "",
     "text": "➡ Busen.",
-    "patterns": []
+    "patterns": ["Untersatz"],
+    "include_verses": "Hes 43,13; Hes 43,14; Hes 43,17"
   },
   {
     "lemma": "unverletzt",
-    "mark": false,
+    "mark": true,
     "display": "unverletzt",
     "info": "",
     "text": "➡ vollkommen.",
-    "patterns": []
+    "patterns": ["unverletzt"],
+    "include_verses": "Spr 1,12"
   },
   {
     "lemma": "unversehrt",
-    "mark": false,
+    "mark": true,
     "display": "unversehrt",
     "info": "",
     "text": "➡ vollkommen.",
-    "patterns": []
+    "patterns": ["unversehrt"],
+    "include_verses": "Hes 15,5"
   },
   {
     "lemma": "Urim",
@@ -1589,19 +1641,27 @@
   },
   {
     "lemma": "verbannen",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "verbannen",
     "info": "hebr. charam, cherem",
     "text": "eigentlich „abschneiden, ausschließen“, dann auch „vertilgen, der Vertilgung weihen, zerstören“. Im Auftrag des HERRN verbanntes Gut gehörte Ihm, während verbannte Menschen getötet werden mussten (s. 3. Mo 27,28.29).",
-    "patterns": []
+    "patterns": [
+      "\\b[vV]erbann(?:e|st|t|en|te|ten|test|tet|ter|tes|tem)?\\b"
+    ],
+    "exclude_verses": "Jes 49,21"
   },
   {
     "lemma": "verkündigen",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "verkündigen",
     "info": "griech. euangelizein",
     "text": "eigentlich „gute Botschaft verkündigen“ oder „das Evangelium verkündigen“.",
-    "patterns": []
+    "patterns": [
+      "\\b[vV]erkündig(?:e|st|t|en|te|ten|test|tet|ter|tes|tem|end|ende|enden|ender|endes|endem)?\\b"
+    ],
+    "include_verses": "Lk 2,10; Lk 4,43; Lk 8,1; Lk 16,16; Apg 5,42; Apg 8,4; Apg 10,36; Apg 14,15; Apg 15,35; Apg 17,18; 1. Kor 15,1; 1. Kor 15,2; 2. Kor 11,7; Gal 1,11; Gal 1,16; Gal 1,23; Eph 2,17; Eph 3,8; 1. Pet 1,25; Off 14,6"
   },
   {
     "lemma": "Versammlung",
@@ -1613,51 +1673,62 @@
   },
   {
     "lemma": "versuchen",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "versuchen",
     "info": "hebr. nassa, griech. peirazo",
     "text": "Die Bedeutung kann entsprechend dem jeweiligen Zusammenhang im positiven Sinn „prüfen, auf die Probe stellen“ oder im negativen Sinn „in Versuchung bringen“ sein. Das Substantiv „Versucher“ ist die Wiedergabe des Partizips Präsens von „versuchen“. In Matthäus 4,7; Lukas 4,12; 10,25; 1. Korinther 10,9a steht im Griech. die verstärkte Verbform ekpeirazo „versuchen“.",
-    "patterns": []
+    "patterns": [
+      "\\b[vV]ersuch(?:e|st|t|en|te|ten|test|tet|ter|tes|tem|end|ende|enden|ender|endes|endem)?\\b"
+    ],
+    "include_verses": "2. Mo 17,2; 2. Mo 17,7; 4. Mo 14,22; 5. Mo 4,34; 5. Mo 6,16; 5. Mo 28,56; 5. Mo 33,8; Ri 6,39; 1. Sam 17,39; Hiob 4,2; Ps 78,18; Ps 78,41; Ps 78,56; Ps 95,9; Ps 106,14; Jes 7,12; Dan 1,12; Dan 1,14; Mt 4,1; Mt 16,1; Mt 19,3; Mt 22,18; Mt 22,35; Mk 1,13; Mk 8,11; Mk 10,2; Mk 12,15; Lk 4,2; Lk 11,16; Lk 20,23; Joh 8,6; Apg 5,9; Apg 9,26; Apg 15,10; Apg 16,7; Apg 24,6; 1. Kor 7,5; 1. Kor 10,9; 1. Kor 10,13; Gal 6,1; 1. Thes 3,5; Heb 2,18; Heb 3,9; Heb 4,15; Heb 11,37; Jak 1,13; Jak 1,14; Off 3,10"
   },
   {
     "lemma": "Versucher",
-    "mark": false,
+    "mark": true,
     "display": "Versucher",
     "info": "",
     "text": "➡ versuchen.",
-    "patterns": []
+    "patterns": ["Versucher"],
+    "include_verses": "Mt 4,3; 1. Thes 3,5"
   },
   {
     "lemma": "Versuchung",
-    "mark": false,
+    "mark": true,
     "display": "Versuchung",
     "info": "hebr. massa, griech. peirasmos",
     "text": "Die Bedeutung kann entsprechend dem jeweiligen Zusammenhang im positiven Sinn „Prüfung, Erprobung“ oder im negativen Sinn „Versuchung“ sein.",
-    "patterns": []
+    "patterns": ["Versuchung"]
   },
   {
     "lemma": "vertilgen",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "vertilgen",
     "info": "",
     "text": "➡ verbannen.",
-    "patterns": []
+    "patterns": [
+      "\\b[vV]ertilg(?:e|st|t|en|te|ten|test|tet|ter|tes|tem|end|ende|enden|ender|endes|endem)?\\b"
+    ],
+    "include_verses": "Jos 8,26; Jos 10,1; 2. Kön 19,11; 2. Chr 20,23; 2. Chr 32,14; Jes 37,11; Jer 50,21; Jer 50,26; Jer 51,3; Dan 11,44"
   },
   {
     "lemma": "Vertilgung",
-    "mark": false,
+    "mark": true,
     "display": "Vertilgung",
     "info": "",
     "text": "➡ verbannen.",
-    "patterns": []
+    "patterns": ["Vertilgung"],
+    "include_verses": "Jes 34,2"
   },
   {
     "lemma": "Verwahrung",
-    "mark": false,
+    "mark": true,
     "display": "Verwahrung",
     "info": "",
     "text": "➡ Dienst.",
-    "patterns": []
+    "patterns": ["Verwahrung"],
+    "include_verses": "2. Mo 12,6"
   },
   {
     "lemma": "Vierfürst",
@@ -1672,27 +1743,33 @@
   },
   {
     "lemma": "voll",
-    "mark": false,
+    "mark": true,
     "display": "voll",
     "info": "",
     "text": "➡ vollkommen.",
-    "patterns": []
+    "patterns": ["voll", "volle"],
+    "include_verses": "3. Mo 23,15"
   },
   {
     "lemma": "vollkommen",
-    "mark": false,
+    "mark": true,
+    "regex": true,
     "display": "vollkommen",
     "info": "hebr. tam, tamim, tom, tumma",
     "text": "eigentlich „ganz, vollständig“, entsprechend dem jeweiligen Zusammenhang auch „unsträflich, untadelig, unverletzt, unversehrt, voll“; in substantivischer Form „Einfalt, Lauterkeit, ohne Fehl, Unsträflichkeit, Vollkommenheit, Vollkraft, Vollmaß“.",
-    "patterns": []
+    "patterns": [
+      "\\b[vV]ollkommen(?:e|en|er|es|em)?\\b"
+    ],
+    "include_verses": "1. Mo 6,9; 1. Mo 17,1; 5. Mo 18,13; 5. Mo 32,4; 1. Sam 14,41; 2. Sam 22,24; 2. Sam 22,26; 2. Sam 22,31; 2. Sam 22,33; Hiob 1,1; Hiob 1,8; Hiob 2,3; Hiob 9,20; Hiob 9,21; Ps 18,24; Ps 18,26; Ps 18,31; Ps 18,33; Ps 19,8; Ps 101,2; Ps 101,6"
   },
   {
     "lemma": "Vollkommenheit",
-    "mark": false,
+    "mark": true,
     "display": "Vollkommenheit",
     "info": "",
     "text": "➡ vollkommen.",
-    "patterns": []
+    "patterns": ["Vollkommenheit"],
+    "include_verses": "Jos 24,14; Hiob 4,6"
   },
   {
     "lemma": "Vollkraft",
@@ -1706,11 +1783,12 @@
   },
   {
     "lemma": "Vollmacht",
-    "mark": false,
+    "mark": true,
     "display": "Vollmacht",
     "info": "",
     "text": "➡ Gewalt.",
-    "patterns": []
+    "patterns": ["Vollmacht"],
+    "exclude_verses": "Esra 3,7"
   },
   {
     "lemma": "Vollmaß",
@@ -1735,51 +1813,56 @@
   },
   {
     "lemma": "Vorschrift",
-    "mark": false,
+    "mark": true,
     "display": "Vorschrift",
     "info": "",
     "text": "➡ Dienst.",
-    "patterns": []
+    "patterns": ["Vorschrift", "Vorschriften"],
+    "include_verses": "1. Mo 26,5; 5. Mo 11,1; Jos 22,3; 2. Chr 23,6"
   },
   {
     "lemma": "Waage",
-    "mark": false,
+    "mark": true,
     "display": "Waage",
     "info": "",
     "text": "➡ Joch.",
-    "patterns": []
+    "patterns": ["Waage"],
+    "include_verses": "Off 6,5"
   },
   {
     "lemma": "waagerecht",
-    "mark": false,
+    "mark": true,
     "display": "waagerecht",
     "info": "",
     "text": "➡ gerade.",
-    "patterns": []
+    "patterns": ["waagerecht"],
+    "include_verses": "Hes 1,23"
   },
   {
     "lemma": "Wache",
-    "mark": false,
+    "mark": true,
     "display": "Wache, Wachtposten",
     "info": "",
     "text": "➡ Dienst.",
-    "patterns": []
+    "patterns": ["Wache", "Wachen", "Wachtposten"],
+    "include_verses": "2. Kön 11,5; 2. Kön 11,6; 2. Kön 11,7; 1. Chr 9,23; 1. Chr 9,27; 1. Chr 26,12; Neh 7,3; Jes 21,8"
   },
   {
     "lemma": "Warte",
-    "mark": false,
+    "mark": true,
     "display": "Warte",
     "info": "",
     "text": "➡ Dienst.",
-    "patterns": []
+    "patterns": ["Warte"],
+    "include_verses": "Hab 2,1"
   },
   {
     "lemma": "Wasserbach",
-    "mark": false,
+    "mark": true,
     "display": "Wasserbach",
     "info": "",
     "text": "➡ Tal.",
-    "patterns": []
+    "patterns": ["Wasserbäche", "Wasserbächen"]
   },
   {
     "lemma": "Webopfer",
@@ -1791,19 +1874,19 @@
   },
   {
     "lemma": "Weidenbach",
-    "mark": false,
+    "mark": true,
     "display": "Weidenbach",
     "info": "",
     "text": "➡ Tal.",
-    "patterns": []
+    "patterns": ["Weidenbach"]
   },
   {
     "lemma": "Wildbach",
-    "mark": false,
+    "mark": true,
     "display": "Wildbach",
     "info": "",
     "text": "➡ Tal.",
-    "patterns": []
+    "patterns": ["Wildbach", "Wildbäche"]
   },
   {
     "lemma": "worfeln",
@@ -1815,11 +1898,12 @@
   },
   {
     "lemma": "zerstören",
-    "mark": false,
+    "mark": true,
     "display": "zerstören",
     "info": "",
     "text": "➡ verbannen.",
-    "patterns": []
+    "patterns": ["zerstören"],
+    "include_verses": "Jes 11,15"
   },
   {
     "lemma": "Zöllner",
@@ -1835,10 +1919,11 @@
   },
   {
     "lemma": "zureden",
-    "mark": false,
+    "mark": true,
     "display": "zureden",
     "info": "",
     "text": "➡ ermahnen.",
-    "patterns": []
+    "patterns": ["zu"],
+    "include_verses": "Apg 16,39"
   }
 ]
