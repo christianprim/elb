@@ -937,8 +937,14 @@ def main():
         writer.add_outline_item(title=title.replace("\u2060°", "").replace("°", ""), page_number=idx, parent=at_outline)
 
     nt_idx = len(writer.pages)
-    nt_outline = writer.add_outline_item(title="Neues Testament", page_number=nt_idx)
     writer.append(str(nt_title_pdf))
+    # Wenn eine leere Seite vor "Das Neue Testament" eingefügt wurde (nt_title_pages == 2),
+    # soll das Lesezeichen direkt auf die Titelseite zeigen und nicht auf die Leerseite.
+    nt_bookmark_offset = 1 if nt_title_pages > 2 else 0
+    nt_outline = writer.add_outline_item(
+        title="Neues Testament",
+        page_number=nt_idx + nt_bookmark_offset,
+    )
     for title, pdf_path in nt_pdfs:
         idx = len(writer.pages)
         writer.append(str(pdf_path))
